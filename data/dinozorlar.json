@@ -11,11 +11,20 @@
     "boy": 1,
     "agirlik": 10,
     "fosilYerleri": [
-      { "yer": "Ischigualasto, San Juan", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -30.0, "boylam": -67.9 }
+      { "yer": "Ischigualasto, San Juan", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -30, "boylam": -67.9 }
     ],
     "ozelBilgi": "Bilinen en eski dinozorlardan biri: yaklaşık 231 milyon yıl önce yaşadı. Bir köpek büyüklüğündeydi ve hem et hem bitki yiyebiliyordu.",
     "wikipedia": "Eoraptor",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/eoraptor.webp",
+      "genislik": 480,
+      "yukseklik": 357,
+      "alt": "Müzede sergilenen küçük Eoraptor iskeleti",
+      "yazar": "Rjcastillo",
+      "lisans": "CC BY-SA 4.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Eoraptor_Lunensis_20250105.jpg"
+    }
   },
   {
     "id": "herrerasaurus",
@@ -33,7 +42,16 @@
     ],
     "ozelBilgi": "İlk fosilini bulan yerel çoban Victorino Herrera'nın adını taşıyor. Dinozorların ilk büyük avcılarından biriydi.",
     "wikipedia": "Herrerasaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/herrerasaurus.webp",
+      "genislik": 480,
+      "yukseklik": 319,
+      "alt": "Müzede sergilenen Herrerasaurus iskeleti",
+      "yazar": "Eva K.",
+      "lisans": "GFDL 1.2",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_DSC_2929.jpg"
+    }
   },
   {
     "id": "plateosaurus",
@@ -52,7 +70,16 @@
     ],
     "ozelBilgi": "Avrupa'da 100'den fazla iskeleti bulundu; bu yüzden en iyi tanınan Trias dinozorlarından biri. Uzun boyunlu dev otçulların erken akrabasıydı.",
     "wikipedia": "Plateosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/plateosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 285,
+      "alt": "İki ayağı üzerinde duran Plateosaurus iskeleti",
+      "yazar": "FunkMonk",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Plateosaurus_Skelett_2.jpg"
+    }
   },
   {
     "id": "coelophysis",
@@ -70,7 +97,16 @@
     ],
     "ozelBilgi": "Adını içi boş, hafif kemiklerinden alıyor. 1998'de bir Coelophysis kafatası fosili uzay mekiği Endeavour ile uzaya götürüldü.",
     "wikipedia": "Coelophysis",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/coelophysis.webp",
+      "genislik": 480,
+      "yukseklik": 247,
+      "alt": "Müzede sergilenen ince yapılı Coelophysis iskeleti",
+      "yazar": "James St. John",
+      "lisans": "CC BY 2.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Coelophysis_bauri_mount.jpg"
+    }
   },
   {
     "id": "dilophosaurus",
@@ -88,7 +124,16 @@
     ],
     "ozelBilgi": "Jurassic Park'taki boyun yakalı, zehir tüküren hâli tamamen kurgu. Gerçekte zehir tükürdüğüne dair hiçbir kanıt yok ve filmdekinden çok daha büyüktü.",
     "wikipedia": "Dilophosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/dilophosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 287,
+      "alt": "Kayanın içinde yatar hâlde Dilophosaurus fosili",
+      "yazar": "Eduard Solà",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:DilophosaurusROM1.JPG"
+    }
   },
   {
     "id": "cryolophosaurus",
@@ -106,7 +151,16 @@
     ],
     "ozelBilgi": "Antarktika'da bulunup adlandırılan ilk etçil dinozor. Başındaki yana doğru kıvrık ibik Elvis Presley'in saçına benzetildiği için \"Elvisaurus\" lakabı takıldı.",
     "wikipedia": "Cryolophosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/cryolophosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 320,
+      "alt": "Yeşil ışıklı bir sergide Cryolophosaurus iskeleti",
+      "yazar": "Jens Lallensack",
+      "lisans": "CC BY-SA 4.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Cryolophosaurus_skeletal_mount.jpg"
+    }
   },
   {
     "id": "megalosaurus",
@@ -124,7 +178,16 @@
     ],
     "ozelBilgi": "Bilimsel olarak adlandırılan ilk dinozor (1824). O sırada \"dinozor\" kelimesi bile yoktu; bu kelime 1842'de ortaya çıktı.",
     "wikipedia": "Megalosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/megalosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 445,
+      "alt": "Megalosaurus kemiklerinin ve çizimlerinin sergilendiği müze vitrini",
+      "yazar": "Ballista (İngilizce Vikipedi)",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Megalosaurus_display.JPG"
+    }
   },
   {
     "id": "stegosaurus",
@@ -143,7 +206,16 @@
     ],
     "ozelBilgi": "T. rex'ten yaklaşık 80 milyon yıl önce yaşadı. Yani T. rex zaman olarak Stegosaurus'a değil, bize daha yakın!",
     "wikipedia": "Stegosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/stegosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 227,
+      "alt": "Sırt plakalarıyla Stegosaurus iskeleti",
+      "yazar": "EvaK",
+      "lisans": "CC BY-SA 2.5",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Stegosaurus_Senckenberg.jpg"
+    }
   },
   {
     "id": "allosaurus",
@@ -162,7 +234,16 @@
     ],
     "ozelBilgi": "Jura döneminin baş avcısıydı. Utah'taki tek bir fosil ocağında en az 46 Allosaurus'un kemikleri bulundu.",
     "wikipedia": "Allosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/allosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 352,
+      "alt": "Müzede sergilenen Allosaurus iskeleti",
+      "yazar": "Sheep81",
+      "lisans": "Kamu malı",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Allosaurus_SDNHM.jpg"
+    }
   },
   {
     "id": "diplodocus",
@@ -181,7 +262,16 @@
     ],
     "ozelBilgi": "\"Dippy\" adlı iskeletinin kopyaları 1900'lerin başında Londra, Paris ve Berlin gibi şehirlerdeki müzelere hediye edildi. Dünyada en çok görülmüş dinozor iskeletlerinden biri.",
     "wikipedia": "Diplodocus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/diplodocus.webp",
+      "genislik": 480,
+      "yukseklik": 318,
+      "alt": "Uzun boyunlu ve uzun kuyruklu Diplodocus iskeleti",
+      "yazar": "ScottRobertAnselmo",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg"
+    }
   },
   {
     "id": "brachiosaurus",
@@ -199,7 +289,16 @@
     ],
     "ozelBilgi": "Ön bacakları arka bacaklarından uzundu, adı da buradan geliyor. Bu yüzden gövdesi zürafa gibi geriye doğru eğimliydi.",
     "wikipedia": "Brachiosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/brachiosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 401,
+      "alt": "Boynu yukarı uzanan Brachiosaurus iskeleti",
+      "yazar": "Matt Wedel",
+      "lisans": "CC BY 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg"
+    }
   },
   {
     "id": "giraffatitan",
@@ -217,7 +316,16 @@
     ],
     "ozelBilgi": "Berlin Doğa Tarihi Müzesi'ndeki 13 metreyi aşan iskeleti, dünyada sergilenen en yüksek dinozor iskeletlerinden biri.",
     "wikipedia": "Giraffatitan",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/giraffatitan.webp",
+      "genislik": 480,
+      "yukseklik": 640,
+      "alt": "Berlin Doğa Tarihi Müzesi'ndeki yüksek Giraffatitan iskeleti",
+      "yazar": "Axel Mauruszat",
+      "lisans": "Attribution",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai_Naturkundemuseum_Berlin.jpg"
+    }
   },
   {
     "id": "mamenchisaurus",
@@ -232,11 +340,20 @@
     "agirlik": 20000,
     "fosilYerleri": [
       { "yer": "Yibin, Sichuan", "ulke": "Çin", "kita": "Asya", "enlem": 28.77, "boylam": 104.63 },
-      { "yer": "Junggar Havzası, Sincan", "ulke": "Çin", "kita": "Asya", "enlem": 45.0, "boylam": 88.9 }
+      { "yer": "Junggar Havzası, Sincan", "ulke": "Çin", "kita": "Asya", "enlem": 45, "boylam": 88.9 }
     ],
     "ozelBilgi": "Boynu yaklaşık 15 metreydi; bu, bilinen tüm hayvanlar arasında en uzun boyun. İlk fosili Çin'de bir otoyol inşaatı sırasında bulundu.",
     "wikipedia": "Mamenchisaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/mamenchisaurus.webp",
+      "genislik": 480,
+      "yukseklik": 418,
+      "alt": "Çok uzun boynuyla Mamenchisaurus iskeleti",
+      "yazar": "Kabacchi",
+      "lisans": "CC BY 2.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_in_Japan.jpg"
+    }
   },
   {
     "id": "tyrannosaurus",
@@ -255,7 +372,16 @@
     ],
     "ozelBilgi": "Isırma kuvveti en az 35.000 newton olarak hesaplanıyor; karada yaşamış hayvanlar arasında en güçlü ısırıklardan biri. Kemikleri bile kırarak yiyebiliyordu.",
     "wikipedia": "Tyrannosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/tyrannosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 318,
+      "alt": "Müzede sergilenen Tyrannosaurus rex iskeleti",
+      "yazar": "ScottRobertAnselmo",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg"
+    }
   },
   {
     "id": "triceratops",
@@ -269,12 +395,21 @@
     "boy": 9,
     "agirlik": 9000,
     "fosilYerleri": [
-      { "yer": "Lance Formasyonu, Wyoming", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 43.0, "boylam": -104.4 },
+      { "yer": "Lance Formasyonu, Wyoming", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 43, "boylam": -104.4 },
       { "yer": "Denver, Colorado", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 39.74, "boylam": -104.99 }
     ],
     "ozelBilgi": "1887'de Denver yakınında bulunan ilk boynuzları, ünlü paleontolog O. C. Marsh dev bir bizona ait sanmıştı.",
     "wikipedia": "Triceratops",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/triceratops.webp",
+      "genislik": 480,
+      "yukseklik": 364,
+      "alt": "Üç boynuzlu kafatasıyla Triceratops iskeleti",
+      "yazar": "Allie Caulfield (düzenleme: MathKnight)",
+      "lisans": "CC BY-SA 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:LA-Triceratops_mount-2.jpg"
+    }
   },
   {
     "id": "ankylosaurus",
@@ -293,7 +428,16 @@
     ],
     "ozelBilgi": "Sırtı kemik plaklarla kaplı canlı bir tanktı. Kuyruğunun ucundaki kemik topuzla saldırganlara güçlü darbeler indirebiliyordu.",
     "wikipedia": "Ankylosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/ankylosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 320,
+      "alt": "Alçak ve geniş gövdeli Ankylosaurus iskeleti",
+      "yazar": "Gary Todd from Xinzheng, China",
+      "lisans": "CC0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_Skeleton_(31556851166).jpg"
+    }
   },
   {
     "id": "parasaurolophus",
@@ -312,7 +456,16 @@
     ],
     "ozelBilgi": "Kafasındaki uzun ibik, içi boş borularla doluydu. Bilim insanları ibiğin bilgisayar modelini yaparak çıkarabileceği sesi canlandırdı: borazana benzeyen derin bir ses.",
     "wikipedia": "Parasaurolophus",
-    "sesVar": true
+    "sesVar": true,
+    "gorsel": {
+      "dosya": "img/dinozorlar/parasaurolophus.webp",
+      "genislik": 480,
+      "yukseklik": 393,
+      "alt": "Başında uzun ibik bulunan Parasaurolophus iskeleti",
+      "yazar": "Zissoudisctrucker",
+      "lisans": "CC BY-SA 4.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:FMNH_Parasaurolophus_fossil.jpg"
+    }
   },
   {
     "id": "velociraptor",
@@ -330,7 +483,16 @@
     ],
     "ozelBilgi": "Filmlerdeki gibi insan boyunda değil, hindi büyüklüğündeydi ve tüylüydü. Bir Protoceratops ile boğuşurken fosilleşmiş bir Velociraptor bulundu: \"Savaşan Dinozorlar\".",
     "wikipedia": "Velociraptor",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/velociraptor.webp",
+      "genislik": 480,
+      "yukseklik": 359,
+      "alt": "Beyaz zemin önünde küçük Velociraptor iskeleti",
+      "yazar": "Eduard Solà Vázquez",
+      "lisans": "CC BY 3.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg"
+    }
   },
   {
     "id": "therizinosaurus",
@@ -348,7 +510,16 @@
     ],
     "ozelBilgi": "Pençeleri 50 santimetreyi aşıyordu; bilinen tüm kara hayvanlarının en uzun pençeleri. İlk fosilleri bulunduğunda dev bir kaplumbağaya ait sanıldı.",
     "wikipedia": "Therizinosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/therizinosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 294,
+      "alt": "Uzun pençeli, tüylü Therizinosaurus canlandırması (çizim)",
+      "yazar": "PaleoNeolitic",
+      "lisans": "CC BY 4.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_Restoration.png"
+    }
   },
   {
     "id": "spinosaurus",
@@ -363,11 +534,20 @@
     "agirlik": 7400,
     "fosilYerleri": [
       { "yer": "Bahariya Vahası", "ulke": "Mısır", "kita": "Afrika", "enlem": 28.35, "boylam": 28.86 },
-      { "yer": "Kem Kem", "ulke": "Fas", "kita": "Afrika", "enlem": 30.9, "boylam": -4.0 }
+      { "yer": "Kem Kem", "ulke": "Fas", "kita": "Afrika", "enlem": 30.9, "boylam": -4 }
     ],
     "ozelBilgi": "Bilinen en uzun etçil dinozorlardan; zamanının çoğunu suda balık avlayarak geçiriyordu. Mısır'da bulunan ilk fosilleri, 1944'te Münih'teki müze bombalanınca yok oldu.",
     "wikipedia": "Spinosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/spinosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 155,
+      "alt": "Sırtında uzun dikenler bulunan Spinosaurus iskeleti",
+      "yazar": "3blindMies",
+      "lisans": "CC BY-SA 4.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg"
+    }
   },
   {
     "id": "argentinosaurus",
@@ -385,7 +565,16 @@
     ],
     "ozelBilgi": "Karada yaşamış bilinen en ağır hayvanlardan biri. İlk kemiğini 1987'de bulan çiftçi, onu taşlaşmış bir ağaç kütüğü sandı.",
     "wikipedia": "Argentinosaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/argentinosaurus.webp",
+      "genislik": 480,
+      "yukseklik": 296,
+      "alt": "Müzede sergilenen dev Argentinosaurus iskeleti",
+      "yazar": "William Irvin Sellers, Lee Margetts, Rodolfo Aníbal Coria, Phillip Lars Manning",
+      "lisans": "CC BY 2.5",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_skeleton,_PLoS_ONE.png"
+    }
   },
   {
     "id": "carnotaurus",
@@ -403,7 +592,16 @@
     ],
     "ozelBilgi": "Gözlerinin üstünde boğa gibi iki boynuzu vardı ve kolları, vücuduna oranla T. rex'inkinden bile kısaydı. Fosilinde derisinin izleri de korunmuş.",
     "wikipedia": "Carnotaurus",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/carnotaurus.webp",
+      "genislik": 480,
+      "yukseklik": 257,
+      "alt": "Boynuzlu kafasıyla Carnotaurus iskeleti",
+      "yazar": "Roberto Murta",
+      "lisans": "Kamu malı",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Dinossauromcnpucminas.jpg"
+    }
   },
   {
     "id": "iguanodon",
@@ -418,11 +616,20 @@
     "agirlik": 4000,
     "fosilYerleri": [
       { "yer": "Bernissart", "ulke": "Belçika", "kita": "Avrupa", "enlem": 50.47, "boylam": 3.65 },
-      { "yer": "Sussex", "ulke": "İngiltere", "kita": "Avrupa", "enlem": 51.0, "boylam": -0.14 }
+      { "yer": "Sussex", "ulke": "İngiltere", "kita": "Avrupa", "enlem": 51, "boylam": -0.14 }
     ],
     "ozelBilgi": "Adlandırılan ikinci dinozor. Onu tanımlayan Gideon Mantell, başparmağındaki sivri dikeni burnunun üstünde duran bir boynuz sanmıştı.",
     "wikipedia": "Iguanodon",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/iguanodon.webp",
+      "genislik": 480,
+      "yukseklik": 360,
+      "alt": "Iguanodon kafatası",
+      "yazar": "LadyofHats",
+      "lisans": "Kamu malı",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Iguanodon_bernissartensis_skull.JPG"
+    }
   },
   {
     "id": "muttaburrasaurus",
@@ -441,6 +648,15 @@
     "ozelBilgi": "Avustralya'da bulunan en eksiksiz dinozor iskeletlerinden biri. Burnundaki içi boş çıkıntıyı ses çıkarmak için kullanmış olabilir.",
     "wikipedia": "Muttaburrasaurus",
     "wikipediaDili": "en",
-    "sesVar": false
+    "sesVar": false,
+    "gorsel": {
+      "dosya": "img/dinozorlar/muttaburrasaurus.webp",
+      "genislik": 480,
+      "yukseklik": 329,
+      "alt": "Müzede sergilenen Muttaburrasaurus iskeleti",
+      "yazar": "SandwichCafe",
+      "lisans": "CC BY 2.0",
+      "kaynak": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_mount.jpg"
+    }
   }
 ]
