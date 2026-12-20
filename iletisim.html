@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/veri.js" defer></script>
+  <script src="js/arayuz.js" defer></script>
+  <script src="js/iletisim.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -51,9 +54,107 @@
       </div>
     </section>
 
-    <section class="iletisim-formu" aria-label="İletişim formu">
-      <div class="container">
-        <!-- Parça 8: required, type="email" ve minlength nitelikli form; JS doğrulaması ve taslak kaydı -->
+    <section class="iletisim-bolumu" aria-labelledby="form-baslik">
+      <div class="container iletisim-duzeni">
+        <div>
+          <h2 id="form-baslik">Mesaj gönder</h2>
+
+          <!-- Başarılı gönderimden sonra görünür; içeriği js/iletisim.js yazar -->
+          <div class="basari-kutusu" id="basari-kutusu" role="status" tabindex="-1" hidden>
+            <p class="etiket">Mesajın alındı</p>
+            <p id="basari-metni"></p>
+            <button class="btn btn-kucuk btn-ikincil" id="yeni-mesaj-dugme" type="button">Yeni mesaj yaz</button>
+          </div>
+
+          <!-- HTML nitelikleri (required, type="email", minlength) kuralları tanımlar;
+               novalidate sayesinde hata mesajlarını tarayıcı yerine js/iletisim.js gösterir -->
+          <form class="iletisim-formu" id="iletisim-formu" novalidate>
+            <p class="taslak-notu" id="taslak-notu" hidden>
+              Yarım kalan mesajın geri yüklendi.
+              <button class="metin-dugmesi" id="taslak-sil-dugme" type="button">Taslağı sil</button>
+            </p>
+
+            <div class="form-alani">
+              <label for="ad">Adın soyadın</label>
+              <input id="ad" name="ad" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="ad-hata">
+              <p class="alan-hatasi" id="ad-hata"></p>
+            </div>
+
+            <div class="form-alani">
+              <label for="eposta">E-posta adresin</label>
+              <input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="100" placeholder="ornek@eposta.com" aria-describedby="eposta-hata">
+              <p class="alan-hatasi" id="eposta-hata"></p>
+            </div>
+
+            <div class="form-alani">
+              <label for="konu">Konu</label>
+              <select id="konu" name="konu" required aria-describedby="konu-hata">
+                <option value="">Bir konu seç</option>
+                <option value="soru">Soru</option>
+                <option value="oneri">Öneri</option>
+                <option value="hata">Hatalı bilgi bildirimi</option>
+                <option value="yeni-dinozor">Yeni dinozor önerisi</option>
+              </select>
+              <p class="alan-hatasi" id="konu-hata"></p>
+            </div>
+
+            <!-- Yalnızca "Yeni dinozor önerisi" seçilince görünür ve zorunlu olur -->
+            <div class="form-alani" id="dinozor-alani" hidden>
+              <label for="dinozor-onerisi">Önerdiğin dinozorun adı</label>
+              <input id="dinozor-onerisi" name="dinozorOnerisi" type="text" minlength="3" maxlength="40" placeholder="Ör. Pachycephalosaurus" aria-describedby="dinozor-onerisi-hata">
+              <p class="alan-hatasi" id="dinozor-onerisi-hata"></p>
+            </div>
+
+            <div class="form-alani">
+              <label for="mesaj">Mesajın</label>
+              <textarea id="mesaj" name="mesaj" rows="6" required minlength="20" maxlength="1000" aria-describedby="mesaj-sayac mesaj-hata"></textarea>
+              <p class="karakter-sayaci" id="mesaj-sayac" aria-live="polite">0 / 1000</p>
+              <p class="alan-hatasi" id="mesaj-hata"></p>
+            </div>
+
+            <div class="form-alani onay-alani">
+              <label class="onay-kutusu">
+                <input id="onay" name="onay" type="checkbox" required aria-describedby="onay-hata">
+                <span>Bilgilerimin yalnızca bu mesajı yanıtlamak için kullanılacağını kabul ediyorum.</span>
+              </label>
+              <p class="alan-hatasi" id="onay-hata"></p>
+            </div>
+
+            <div class="btn-grubu">
+              <button class="btn" type="submit">Gönder</button>
+              <button class="btn btn-ikincil" type="reset">Temizle</button>
+            </div>
+
+            <p class="dipnot">Bu bir okul projesi olduğu için mesajlar bir sunucuya gönderilmez; yalnızca bu tarayıcıda saklanır.</p>
+          </form>
+        </div>
+
+        <aside class="iletisim-yan">
+          <h2>Sık sorulanlar</h2>
+          <details>
+            <summary>Bilgiler nereden geliyor?</summary>
+            <p>Uzunluk, ağırlık ve dönem bilgileri yaygın kabul gören bilimsel kaynaklardan derlendi. Dinozor sayfasındaki özetler ise Vikipedi'den canlı olarak çekiliyor.</p>
+          </details>
+          <details>
+            <summary>Fotoğraflar kimin?</summary>
+            <p>Bütün fotoğraflar Wikimedia Commons'tan, serbest lisanslı. Her fotoğrafın sahibi ve lisansı, dinozorun detay penceresinde yazıyor.</p>
+          </details>
+          <details>
+            <summary>Ağırlıklar neden bu kadar farklı?</summary>
+            <p>Çoğu dinozorun yalnızca iskeleti bulundu. Ağırlık, kemiklerden yola çıkan hesaplarla tahmin ediliyor; bu yüzden kaynaklar arasında büyük farklar olabiliyor.</p>
+          </details>
+          <details>
+            <summary>Yeni dinozor ekleyecek misiniz?</summary>
+            <p>Evet! Formda "Yeni dinozor önerisi" konusunu seçip önerini yazabilirsin.</p>
+          </details>
+
+          <!-- Bu tarayıcıdan gönderilen mesajlar (localStorage) -->
+          <div class="gonderilenler" id="gonderilenler" hidden>
+            <h2>Gönderdiğin mesajlar</h2>
+            <ul class="gonderilen-listesi" id="gonderilen-listesi"></ul>
+            <button class="metin-dugmesi" id="gonderilenleri-sil" type="button">Listeyi temizle</button>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
