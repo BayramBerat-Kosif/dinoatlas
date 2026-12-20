@@ -488,6 +488,66 @@ main > section {
 }
 
 
+/* 404 sayfası: kırmızı kalemle taranmış kocaman sayı, altında arama */
+.bulunamadi {
+  padding-block: 3rem 4rem;
+}
+
+.bulunamadi p {
+  max-width: 36rem;
+}
+
+.kocaman-404 {
+  margin: 0;
+  font-family: var(--font-baslik);
+  font-size: clamp(6rem, 25vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  /* Çapraz çizgili desen yalnızca harflerin içine boyanır */
+  background: repeating-linear-gradient(-45deg, var(--kalem) 0 3px, transparent 3px 7px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kayip-arama {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 30rem;
+  margin-top: 1.5rem;
+}
+
+.kayip-arama label {
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  color: var(--murekkep-soluk);
+}
+
+.kayip-arama-satiri {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.kayip-arama input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--kart);
+  color: var(--murekkep);
+  font: inherit;
+}
+
+.kayip-arama input:focus {
+  border-color: var(--kalem);
+}
+
+
 /* ---------- 7. Ana sayfa ---------- */
 
 /* Bölüm başlığı ve yanındaki etiket aynı satırda, altında kesik çizgi */
@@ -1234,6 +1294,60 @@ body:has(.detay-penceresi[open]) {
 
 .detay-bilgiler .tam-genislik {
   grid-column: 1 / -1;
+}
+
+
+/* 8e. Parasaurolophus'un ses düğmesi (js/ses.js) */
+.ses-kutusu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#detay-ses:not(:empty) {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1.5px dashed var(--haki);
+  border-radius: var(--kose);
+}
+
+/* Üç küçük çubuktan oluşan ses simgesi; çalarken dalga gibi oynar */
+.ses-simgesi {
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / 3px 40%,
+    linear-gradient(currentColor, currentColor) 5.5px 50% / 3px 100%,
+    linear-gradient(currentColor, currentColor) 11px 50% / 3px 60%;
+  background-repeat: no-repeat;
+}
+
+.ses-dugmesi.caliyor .ses-simgesi {
+  animation: ses-dalgasi 0.6s ease-in-out infinite alternate;
+}
+
+/* Çalarken düğme basılamaz ama soluk görünmez */
+.ses-dugmesi.caliyor:disabled {
+  border-color: var(--kalem);
+  color: var(--kalem);
+  opacity: 1;
+}
+
+.tahmin-etiketi {
+  padding: 0.125rem 0.5rem;
+  border: 1.5px dashed var(--haki);
+  color: var(--haki);
+  font-family: var(--font-etiket);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+.ses-aciklamasi {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--murekkep-soluk);
 }
 
 
@@ -2216,6 +2330,13 @@ body:has(.detay-penceresi[open]) {
   to {
     opacity: 0;
     transform: scale(2.2);
+  }
+}
+
+/* Ses simgesindeki çubukların boyu değişir */
+@keyframes ses-dalgasi {
+  to {
+    background-size: 3px 100%, 3px 35%, 3px 90%;
   }
 }
 

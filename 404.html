@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aradığın sayfa DinoAtlas'ta bulunamadı.">
+  <meta name="robots" content="noindex">
+  <title>Sayfa bulunamadı · DinoAtlas</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">DinoAtlas</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="visually-hidden">Menüyü aç</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" aria-label="Ana menü">
+        <ul class="site-menu" id="site-menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="dinozorlar.html">Dinozorlar</a></li>
+          <li><a href="harita.html">Fosil Haritası</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <span class="visually-hidden">Karanlık mod</span>
+        <svg class="tema-ikonu-ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        <svg class="tema-ikonu-gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="bulunamadi" aria-labelledby="bulunamadi-baslik">
+      <div class="container">
+        <p class="etiket">Kayıp örnek No. 404</p>
+        <p class="kocaman-404" aria-hidden="true">404</p>
+        <h1 id="bulunamadi-baslik">Bu sayfa fosil kayıtlarında yok</h1>
+        <p>Aradığın sayfa ya hiç var olmadı ya da çoktan nesli tükendi. Adresi yanlış yazmış olabilirsin; belki de aradığın dinozor başka bir yerde saklanıyor.</p>
+
+        <!-- JS gerektirmeyen arama: dinozorlar.html?ara=... adresine gider -->
+        <form class="kayip-arama" action="dinozorlar.html" method="get" role="search">
+          <label for="kayip-ara">Bir dinozor ara</label>
+          <div class="kayip-arama-satiri">
+            <input id="kayip-ara" name="ara" type="search" placeholder="Ör. Triceratops" required>
+            <button class="btn" type="submit">Ara</button>
+          </div>
+        </form>
+
+        <div class="btn-grubu">
+          <a class="btn btn-ikincil" href="index.html">Ana sayfaya dön</a>
+          <a class="btn btn-ikincil" href="harita.html">Fosil haritası</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 DinoAtlas · CEN303 Web Mobil Programlama final projesi</p>
+    </div>
+  </footer>
+</body>
+</html>

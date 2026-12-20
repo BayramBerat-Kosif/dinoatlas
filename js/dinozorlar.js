@@ -23,6 +23,7 @@ const detayBilimsel = document.querySelector('#detay-bilimsel');
 const detayResim = document.querySelector('#detay-resim');
 const detayGorselKaynak = document.querySelector('#detay-gorsel-kaynak');
 const detayVikipedi = document.querySelector('#detay-vikipedi');
+const detaySes = document.querySelector('#detay-ses');
 const detayBilgiler = document.querySelector('#detay-bilgiler');
 const detayHarita = document.querySelector('#detay-harita');
 const detayKaynak = document.querySelector('#detay-kaynak');
@@ -97,7 +98,12 @@ function kartOlustur(dino) {
 
   dugmeler.append(detayDugmesi, haritaBaglantisi, favoriDugmesi);
 
-  kart.append(gorselOlustur(dino, 'kart-gorsel'), ust, baslik, bilimselAd, olculer, ozelBilgi, fosilYeri, dugmeler);
+  kart.append(gorselOlustur(dino, 'kart-gorsel'), ust, baslik, bilimselAd, olculer, ozelBilgi);
+  // Sesi canlandırılan dinozorda "Sesini dinle" düğmesi (js/ses.js)
+  if (dino.sesVar) {
+    kart.append(sesKutusuOlustur(dino, false));
+  }
+  kart.append(fosilYeri, dugmeler);
   return kart;
 }
 
@@ -256,6 +262,9 @@ function detayBilgileriniDoldur(dino) {
   detayResim.height = dino.gorsel.yukseklik;
 
   detayGorselKaynak.replaceChildren(...gorselAtfiOlustur(dino));
+
+  // Ses düğmesi ve açıklaması yalnızca sesVar olan dinozorda görünür
+  detaySes.replaceChildren(...(dino.sesVar ? [sesKutusuOlustur(dino, true)] : []));
 }
 
 function vikipediYukleniyor() {
