@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DinoAtlas'taki 24 dinozoru ara, döneme ve beslenmeye göre filtrele, favorilerine ekle.">
   <title>Dinozorlar · DinoAtlas</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/veri.js" defer></script>
+  <script src="js/dinozorlar.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -52,12 +55,87 @@
 
     <section class="katalog" aria-label="Dinozor listesi">
       <div class="container">
-        <!-- Parça 4: arama kutusu, dönem ve beslenme filtreleri, sıralama -->
-        <!-- Parça 4: kartlar data/dinozorlar.json'dan createElement ile oluşturulacak -->
+        <form class="filtreler" id="filtreler" role="search" aria-label="Dinozorları ara ve filtrele">
+          <div class="alan alan-arama">
+            <label for="arama">Ara</label>
+            <input type="search" id="arama" name="arama" placeholder="Ör. Velociraptor, Moğolistan" autocomplete="off">
+          </div>
+
+          <fieldset class="alan donem-secimi">
+            <legend>Dönem</legend>
+            <div class="secenekler">
+              <label class="secenek"><input type="radio" name="donem" value="hepsi" checked><span>Hepsi</span></label>
+              <label class="secenek"><input type="radio" name="donem" value="Trias"><span>Trias</span></label>
+              <label class="secenek"><input type="radio" name="donem" value="Jura"><span>Jura</span></label>
+              <label class="secenek"><input type="radio" name="donem" value="Kretase"><span>Kretase</span></label>
+            </div>
+          </fieldset>
+
+          <div class="alan">
+            <label for="beslenme">Beslenme</label>
+            <select id="beslenme" name="beslenme">
+              <option value="hepsi">Hepsi</option>
+              <option value="Etçil">Etçil</option>
+              <option value="Otçul">Otçul</option>
+              <option value="Hepçil">Hepçil</option>
+            </select>
+          </div>
+
+          <div class="alan">
+            <label for="siralama">Sırala</label>
+            <select id="siralama" name="siralama">
+              <option value="en-eski">En eski önce</option>
+              <option value="ad">Ada göre (A-Z)</option>
+              <option value="boy">En uzun önce</option>
+              <option value="agirlik">En ağır önce</option>
+              <option value="kesif">Adlandırılma yılı</option>
+            </select>
+          </div>
+
+          <div class="alan alan-alt">
+            <label class="favori-filtresi">
+              <input type="checkbox" id="sadece-favoriler" name="favoriler">
+              <span>Sadece favorilerim <span id="favori-sayisi">(0)</span></span>
+            </label>
+            <button type="reset" class="btn btn-ikincil btn-kucuk">Filtreleri temizle</button>
+          </div>
+        </form>
+
+        <p class="sonuc-sayisi" id="sonuc-sayisi" aria-live="polite"></p>
+        <div class="durum" id="durum"></div>
         <div class="dino-grid" id="dino-grid"></div>
+
+        <p class="dipnot">Boy ve ağırlıklar bilimsel tahminlerdir, kaynaklara göre değişebilir. "myö": milyon yıl önce.</p>
       </div>
     </section>
   </main>
+
+  <dialog class="detay-penceresi" id="detay-penceresi" aria-labelledby="detay-baslik">
+    <div class="detay-ic">
+      <button type="button" class="detay-kapat" id="detay-kapat">
+        <span class="visually-hidden">Pencereyi kapat</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+
+      <p class="etiket" id="detay-etiket"></p>
+      <h2 id="detay-baslik"></h2>
+      <p class="bilimsel-ad" id="detay-bilimsel"></p>
+
+      <figure class="detay-gorsel" id="detay-gorsel" hidden>
+        <img id="detay-resim" src="data:," alt="">
+        <figcaption id="detay-gorsel-kaynak">Görsel: Vikipedi</figcaption>
+      </figure>
+
+      <div class="detay-vikipedi" id="detay-vikipedi" aria-live="polite"></div>
+
+      <dl class="detay-bilgiler" id="detay-bilgiler"></dl>
+
+      <div class="kart-dugmeleri">
+        <a class="btn btn-kucuk" id="detay-harita" href="harita.html">Haritada göster</a>
+        <a class="btn btn-ikincil btn-kucuk" id="detay-kaynak" href="https://tr.wikipedia.org" target="_blank" rel="noopener" hidden>Vikipedi'de oku</a>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
