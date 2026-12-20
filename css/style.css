@@ -656,6 +656,7 @@ main > section {
   border: 2px dashed var(--murekkep);
   border-radius: var(--kose);
   background: var(--kart);
+  overflow: hidden;
   transition: transform var(--gecis), border-style var(--gecis);
 }
 
@@ -663,6 +664,23 @@ main > section {
 .dino-kart:focus-within {
   border-style: solid;
   transform: translateY(-3px);
+}
+
+/* Kartın üstündeki fotoğraf: kartın kenarlarına kadar uzanır, altında kesik çizgi */
+.kart-gorsel {
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: -1.25rem -1.25rem 0.25rem;
+  border-bottom: 2px dashed var(--murekkep);
+  background: var(--yuzey);
+  object-fit: cover;
+}
+
+.kart-gorsel.sigdir,
+.detay-gorsel img {
+  object-fit: contain;
 }
 
 .donem-trias {
@@ -882,8 +900,7 @@ body:has(.detay-penceresi[open]) {
 
 .detay-gorsel img {
   width: 100%;
-  height: 260px;
-  object-fit: contain;
+  height: 280px;
 }
 
 .detay-gorsel figcaption {

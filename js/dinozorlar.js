@@ -20,7 +20,6 @@ const detayKapat = document.querySelector('#detay-kapat');
 const detayEtiket = document.querySelector('#detay-etiket');
 const detayBaslik = document.querySelector('#detay-baslik');
 const detayBilimsel = document.querySelector('#detay-bilimsel');
-const detayGorsel = document.querySelector('#detay-gorsel');
 const detayResim = document.querySelector('#detay-resim');
 const detayGorselKaynak = document.querySelector('#detay-gorsel-kaynak');
 const detayVikipedi = document.querySelector('#detay-vikipedi');
@@ -86,6 +85,23 @@ function favoriDugmesiniAyarla(dugme, dino) {
   dugme.title = favoriMu ? 'Favorilerden çıkar' : 'Favorilere ekle';
 }
 
+// Fotoğraf öğesi: img/dinozorlar/ klasöründen, anlamlı alt metniyle
+function gorselOlustur(dino, sinif) {
+  const resim = elemanOlustur('img', sinif);
+  resim.src = dino.gorsel.dosya;
+  resim.alt = dino.gorsel.alt;
+  resim.width = dino.gorsel.genislik;
+  resim.height = dino.gorsel.yukseklik;
+  resim.loading = 'lazy'; // Ekranda görünmeyen kartların fotoğrafı sonra yüklenir
+
+  // Çok geniş ya da çok uzun fotoğraflar kesilmesin diye kutuya sığdırılır
+  const oran = dino.gorsel.genislik / dino.gorsel.yukseklik;
+  if (oran < 1.2 || oran > 2) {
+    resim.classList.add('sigdir');
+  }
+  return resim;
+}
+
 function kartOlustur(dino) {
   const kart = elemanOlustur('article', 'dino-kart donem-' + dino.donem.toLocaleLowerCase('tr'));
   kart.dataset.id = dino.id;
@@ -134,7 +150,7 @@ function kartOlustur(dino) {
 
   dugmeler.append(detayDugmesi, haritaBaglantisi, favoriDugmesi);
 
-  kart.append(ust, baslik, bilimselAd, olculer, ozelBilgi, fosilYeri, dugmeler);
+  kart.append(gorselOlustur(dino, 'kart-gorsel'), ust, baslik, bilimselAd, olculer, ozelBilgi, fosilYeri, dugmeler);
   return kart;
 }
 
@@ -294,10 +310,21 @@ function detayBilgileriniDoldur(dino) {
   tanimEkle(detayBilgiler, 'Bu türü özel yapan ne?', dino.ozelBilgi).classList.add('tam-genislik');
 
   detayHarita.href = 'harita.html?dino=' + encodeURIComponent(dino.id);
+
+  // Fotoğraf projeden gelir; altında yazarı ve lisansı yazılır (lisansların istediği atıf)
+  detayResim.src = dino.gorsel.dosya;
+  detayResim.alt = dino.gorsel.alt;
+  detayResim.width = dino.gorsel.genislik;
+  detayResim.height = dino.gorsel.yukseklik;
+
+  const kaynakBaglantisi = elemanOlustur('a', null, dino.gorsel.yazar + ', ' + dino.gorsel.lisans);
+  kaynakBaglantisi.href = dino.gorsel.kaynak;
+  kaynakBaglantisi.target = '_blank';
+  kaynakBaglantisi.rel = 'noopener';
+  detayGorselKaynak.replaceChildren('Görsel: ', kaynakBaglantisi, ' · Wikimedia Commons');
 }
 
 function vikipediYukleniyor() {
-  detayGorsel.hidden = true;
   detayKaynak.hidden = true;
   detayVikipedi.className = 'detay-vikipedi durum-yukleniyor';
   detayVikipedi.replaceChildren(elemanOlustur('p', null, 'Vikipedi\'den bilgi getiriliyor…'));
@@ -309,13 +336,6 @@ function vikipediGoster(dino, ozet) {
 
   if (ozet.dil === 'en') {
     detayVikipedi.append(elemanOlustur('p', 'dipnot', 'Bu dinozorun Türkçe Vikipedi sayfası yok; özet İngilizce Vikipedi\'den alındı.'));
-  }
-
-  if (ozet.gorsel) {
-    detayResim.src = ozet.gorsel;
-    detayResim.alt = dino.ad + ' (Vikipedi görseli)';
-    detayGorselKaynak.textContent = ozet.gorselDili === 'tr' ? 'Görsel: Türkçe Vikipedi' : 'Görsel: İngilizce Vikipedi';
-    detayGorsel.hidden = false;
   }
 
   detayKaynak.href = ozet.sayfaAdresi;

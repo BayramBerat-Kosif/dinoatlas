@@ -2,7 +2,7 @@
 // 1. Dinozor verisini data/dinozorlar.json dosyasından yükleme
 // 2. Favoriler (localStorage)
 // 3. Sayıları Türkçe biçimde yazma
-// 4. Vikipedi'den özet ve görsel çekme
+// 4. Vikipedi'den özet çekme
 
 
 // ---------- 1. Dinozor verisi ----------
@@ -142,37 +142,20 @@ async function vikipediSayfasiniGetir(dil, baslik) {
   return sayfa.type === 'disambiguation' ? null : sayfa;
 }
 
-// Önce Türkçe sayfaya bakılır. Türkçe sayfa yoksa ya da görseli yoksa İngilizce sayfa kullanılır.
+// Önce Türkçe sayfaya bakılır, Türkçe sayfa yoksa İngilizce sayfa kullanılır.
 // Türkçe sayfası olmadığı bilinen dinozorlarda (JSON'da "wikipediaDili": "en") doğrudan İngilizceye gidilir.
 async function vikipediOzetiniHazirla(baslik, dil) {
   const turkce = dil === 'en' ? null : await vikipediSayfasiniGetir('tr', baslik);
+  const sayfa = turkce || await vikipediSayfasiniGetir('en', baslik);
 
-  let ingilizce = null;
-  if (!turkce) {
-    ingilizce = await vikipediSayfasiniGetir('en', baslik);
-  } else if (!turkce.thumbnail) {
-    // Türkçe metin var, sadece görsel eksik: İngilizce istek başarısız olsa da devam edilir
-    ingilizce = await vikipediSayfasiniGetir('en', baslik).catch(() => null);
-  }
-
-  const metinKaynagi = turkce || ingilizce;
-  if (!metinKaynagi) {
+  if (!sayfa) {
     throw new Error('Bu dinozor için Vikipedi sayfası bulunamadı.');
   }
 
-  let gorselKaynagi = null;
-  if (turkce && turkce.thumbnail) {
-    gorselKaynagi = turkce;
-  } else if (ingilizce && ingilizce.thumbnail) {
-    gorselKaynagi = ingilizce;
-  }
-
   return {
-    dil: metinKaynagi === turkce ? 'tr' : 'en',
-    metin: metinKaynagi.extract,
-    sayfaAdresi: metinKaynagi.content_urls.desktop.page,
-    gorsel: gorselKaynagi ? gorselKaynagi.thumbnail.source : null,
-    gorselDili: gorselKaynagi === turkce ? 'tr' : 'en'
+    dil: sayfa === turkce ? 'tr' : 'en',
+    metin: sayfa.extract,
+    sayfaAdresi: sayfa.content_urls.desktop.page
   };
 }
 
