@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/veri.js" defer></script>
+  <script src="js/arayuz.js" defer></script>
+  <script src="js/harita.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -51,16 +54,79 @@
       </div>
     </section>
 
-    <section class="harita-bolumu" aria-label="Dünya haritası">
+    <section class="harita-bolumu" aria-labelledby="harita-baslik">
       <div class="container">
-        <!-- Parça 6: dönem filtresi, SVG dünya haritası ve fosil işaretleri -->
+        <h2 id="harita-baslik" class="visually-hidden">Dünya haritası</h2>
+
+        <!-- Dönem filtresi ve yakınlaştırma -->
+        <div class="harita-araclari">
+          <fieldset class="alan donem-secimi">
+            <legend>Dönem</legend>
+            <div class="secenekler">
+              <label class="secenek"><input type="radio" name="harita-donem" value="hepsi" checked><span>Hepsi</span></label>
+              <label class="secenek"><input type="radio" name="harita-donem" value="Trias"><span>Trias</span></label>
+              <label class="secenek"><input type="radio" name="harita-donem" value="Jura"><span>Jura</span></label>
+              <label class="secenek"><input type="radio" name="harita-donem" value="Kretase"><span>Kretase</span></label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-kucuk btn-ikincil" id="yakinlastir-dugme" type="button" aria-pressed="false">Kuzey Amerika'yı yakınlaştır</button>
+        </div>
+
+        <p class="harita-ozeti" id="harita-ozeti" aria-live="polite"></p>
+        <p class="kaydir-ipucu" aria-hidden="true">← Haritayı parmağınla kaydırabilirsin →</p>
+        <div id="harita-durum" class="durum" aria-live="polite"></div>
+
+        <div class="harita-duzeni">
+          <!-- Harita: kara parçaları data/dunya.json'dan SVG olarak çizilir, işaretler üstüne düğme olarak eklenir -->
+          <div class="harita-cercevesi">
+            <div class="harita" id="harita">
+              <svg class="harita-svg" id="harita-svg" viewBox="0 0 1000 500" role="img" aria-labelledby="harita-svg-baslik">
+                <title id="harita-svg-baslik">Fosil yerlerinin işaretlendiği dünya haritası</title>
+              </svg>
+              <div class="isaretler" id="isaretler"></div>
+            </div>
+          </div>
+
+          <!-- Seçilen işaretin bilgileri -->
+          <aside class="secilen-yer" id="secilen-yer" aria-live="polite" aria-labelledby="secilen-baslik">
+            <p class="etiket">Seçilen yer</p>
+            <h2 id="secilen-baslik">Bir işarete tıkla</h2>
+            <p class="secilen-ipucu">Haritadaki her nokta bir fosil yeri. Üzerinde sayı olan noktalarda birden fazla dinozor bulunmuş.</p>
+            <ul class="secilen-liste" id="secilen-liste"></ul>
+          </aside>
+        </div>
+
+        <ul class="harita-lejant" aria-label="Renklerin anlamı">
+          <li class="donem-trias">Trias</li>
+          <li class="donem-jura">Jura</li>
+          <li class="donem-kretase">Kretase</li>
+          <li class="lejant-karisik">Farklı dönemler</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Haritanın yazılı karşılığı: hangi kıtada hangi dinozorlar bulunmuş -->
+    <section class="kita-bolumu" aria-labelledby="kita-baslik">
+      <div class="container">
+        <h2 id="kita-baslik">Kıtalara göre</h2>
+        <div class="kita-listesi" id="kita-listesi"></div>
       </div>
     </section>
 
     <section class="bilgi-kutusu" aria-labelledby="kitalar-baslik">
       <div class="container">
-        <h2 id="kitalar-baslik">O zaman kıtalar başka yerdeydi</h2>
-        <!-- Parça 6: Pangea ve kıtaların kayması hakkında kısa açıklama -->
+        <div class="bilgi-kutusu-ic">
+          <p class="etiket">Dikkat: bu harita bugünün haritası</p>
+          <h2 id="kitalar-baslik">O zaman kıtalar başka yerdeydi</h2>
+          <p>İşaretler, fosillerin <strong>bugün</strong> bulunduğu yerleri gösteriyor. Dinozorlar yaşarken kıtalar bambaşka yerlerdeydi, çünkü kıtalar yılda birkaç santimetre, yani aşağı yukarı tırnaklarımızın uzama hızında kayıyor. Milyonlarca yılda bu, binlerce kilometre eder.</p>
+          <ol class="kita-adimlari">
+            <li><strong>Trias:</strong> Bütün karalar Pangea adlı tek bir süper kıtaydı. Güney Amerika ile Afrika birbirine yapışıktı; bir dinozor bugünkü Arjantin'den Afrika'ya, oradan Avrupa'ya yürüyerek gidebilirdi. Trias dinozorlarının birbirinden uzak kıtalarda bulunması bu yüzden şaşırtıcı değil.</li>
+            <li><strong>Jura:</strong> Pangea, kuzeyde Lavrasya ve güneyde Gondvana olarak ikiye ayrılmaya başladı. Arada Atlas Okyanusu yeni yeni açılıyordu.</li>
+            <li><strong>Kretase:</strong> Kıtalar bugünkü yerlerine yaklaştı ama Kuzey Amerika'yı uzun süre ortasından sığ bir iç deniz ikiye böldü. T. rex, Triceratops ve Parasaurolophus bu denizin batısındaki karada yaşadı.</li>
+          </ol>
+          <p>Bugün buzlarla kaplı Antarktika da o zaman bambaşkaydı: kutuplarda kalıcı buzul yoktu, iklim çok daha ılıktı ve ormanlar vardı. Cryolophosaurus'un orada yaşayabilmesi bu yüzden.</p>
+        </div>
       </div>
     </section>
   </main>

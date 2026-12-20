@@ -11,9 +11,10 @@
    6. Sayfa bölümleri
    7. Ana sayfa (günün dinozoru, dönemler, "dinozor değil" kutusu)
    8. Dinozorlar sayfası (filtreler, kartlar, detay penceresi)
-   9. Alt bilgi
-   10. Animasyonlar ve hareket tercihi
-   11. Medya sorguları (tablet ve masaüstü)
+   9. Fosil Haritası (harita, işaretler, seçilen yer, kıtalar)
+   10. Alt bilgi
+   11. Animasyonlar ve hareket tercihi
+   12. Medya sorguları (tablet ve masaüstü)
    ============================================================= */
 
 
@@ -1228,7 +1229,429 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 9. Alt bilgi ---------- */
+/* ---------- 9. Fosil Haritası ---------- */
+
+/* 9a. Araçlar: dönem seçimi solda, yakınlaştırma düğmesi sağda */
+.harita-araclari {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.harita-ozeti {
+  margin-bottom: 1rem;
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  color: var(--murekkep-soluk);
+}
+
+/* Telefonda harita genişçe çizilir ve yana kaydırılır */
+.kaydir-ipucu {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  color: var(--kalem);
+}
+
+.harita-duzeni {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.harita-cercevesi {
+  overflow-x: auto;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+/* 9b. Harita: SVG kara parçaları ve üstündeki işaret katmanı aynı kutuyu paylaşır */
+.harita {
+  position: relative;
+  min-width: 640px;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+
+.harita-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Çizgiler yakınlaştırınca kalınlaşmasın diye ekrandaki kalınlıklarıyla çizilir */
+.harita-svg path,
+.harita-svg line,
+.harita-svg rect {
+  vector-effect: non-scaling-stroke;
+}
+
+.kara {
+  fill: var(--yuzey);
+  stroke: var(--murekkep);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.sinirlar,
+.eyaletler {
+  fill: none;
+  stroke: var(--murekkep-soluk);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+}
+
+.izgara line {
+  stroke: var(--murekkep-soluk);
+  stroke-width: 1;
+  opacity: 0.18;
+}
+
+.izgara .ekvator {
+  stroke: var(--kalem);
+  stroke-dasharray: 6 4;
+  opacity: 0.45;
+}
+
+.ulke-adlari text {
+  font-family: var(--font-etiket);
+  font-size: 2px;
+  letter-spacing: 0.3px;
+  fill: var(--murekkep-soluk);
+}
+
+/* Dünya görünümünde gizli olanlar */
+.izgara .ince,
+.eyaletler,
+.ulke-adlari {
+  display: none;
+}
+
+.yakinlastirma-alani {
+  cursor: pointer;
+}
+
+.yakinlastirma-alani rect {
+  fill: transparent;
+  stroke: var(--kalem);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  transition: fill var(--gecis);
+}
+
+.yakinlastirma-alani:hover rect {
+  fill: rgba(184, 58, 38, 0.08);
+}
+
+.yakinlastirma-alani text {
+  font-family: var(--font-etiket);
+  font-size: 14px;
+  fill: var(--kalem);
+}
+
+/* Yakınlaştırılmış görünüm */
+.harita.yakin .izgara .ince,
+.harita.yakin .eyaletler,
+.harita.yakin .ulke-adlari {
+  display: inline;
+}
+
+.harita.yakin .yakinlastirma-alani {
+  display: none;
+}
+
+/* 9c. İşaretler: harita üstünde konumlanan gerçek düğmeler (klavyeyle de seçilebilir) */
+.isaretler {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.harita.kayiyor .isaretler {
+  opacity: 0;
+}
+
+.isaret {
+  --donem-rengi: var(--murekkep);
+
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid var(--kart);
+  border-radius: 50%;
+  background: var(--donem-rengi);
+  box-shadow: 0 0 0 1.5px var(--murekkep);
+  color: var(--kagit);
+  font-family: var(--font-etiket);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: transform var(--gecis), box-shadow var(--gecis);
+}
+
+/* Parmakla dokunmayı kolaylaştıran görünmez, daha geniş alan */
+.isaret::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.isaret.coklu {
+  width: 24px;
+  height: 24px;
+}
+
+/* Dünya görünümünde Batı Kuzey Amerika'yı temsil eden büyük işaret */
+.isaret.bolge {
+  width: 32px;
+  height: 32px;
+  font-size: 0.8125rem;
+}
+
+.isaret.donem-trias {
+  --donem-rengi: var(--haki);
+}
+
+.isaret.donem-jura {
+  --donem-rengi: var(--murekkep-soluk);
+}
+
+.isaret.donem-kretase {
+  --donem-rengi: var(--kalem);
+}
+
+.isaret:hover,
+.isaret:focus-visible {
+  z-index: 2;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.isaret.secili {
+  z-index: 3;
+  box-shadow: 0 0 0 3px var(--kalem);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+/* ?dino= ile gelinen dinozorun işaretlerinin çevresinde yayılan halka */
+.isaret.vurgu::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--kalem);
+  border-radius: 50%;
+  animation: isaret-halka 1.4s ease-out infinite;
+}
+
+/* 9d. Seçilen yer paneli */
+.secilen-yer {
+  padding: 1.25rem;
+  border: 2px dashed var(--murekkep);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+.secilen-yer .etiket {
+  margin-bottom: 0.25rem;
+}
+
+.secilen-yer h2 {
+  font-size: 1.5rem;
+}
+
+.secilen-ipucu {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--murekkep-soluk);
+}
+
+.secilen-liste {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yer-adi {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--murekkep);
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--murekkep-soluk);
+}
+
+.secilen-dino {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.secilen-dino > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.secilen-dino a {
+  font-family: var(--font-baslik);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.secilen-dino .damga {
+  font-family: var(--font-etiket);
+  font-size: 0.6875rem;
+}
+
+.mini-gorsel {
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  border: 1.5px solid var(--murekkep);
+  background: var(--yuzey);
+  object-fit: cover;
+}
+
+.mini-gorsel.sigdir {
+  object-fit: contain;
+}
+
+/* 9e. Renk açıklaması */
+.harita-lejant {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+}
+
+.harita-lejant li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.harita-lejant li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--donem-rengi);
+  box-shadow: 0 0 0 1.5px var(--murekkep);
+}
+
+.lejant-karisik {
+  --donem-rengi: var(--murekkep);
+}
+
+/* 9f. Kıtalara göre liste: defterdeki satırlar gibi, her kıta bir satır */
+.kita-listesi {
+  border-top: var(--kenarlik);
+}
+
+.kita-kart {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  padding: 0.875rem 0;
+  border-bottom: 1.5px dashed var(--murekkep);
+}
+
+.kita-kart h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.kita-sayisi {
+  font-family: var(--font-etiket);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--murekkep-soluk);
+}
+
+.kita-kart.bos {
+  opacity: 0.6;
+}
+
+.kita-kart.bos p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.kita-kart ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kita-dino {
+  min-height: 36px;
+  padding: 0 0.625rem;
+  border: 1.5px solid var(--donem-rengi);
+  border-radius: var(--kose);
+  background: transparent;
+  color: var(--murekkep);
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+
+.kita-dino:hover {
+  background: var(--donem-rengi);
+  color: var(--kagit);
+}
+
+/* 9g. "O zaman kıtalar başka yerdeydi" kutusu */
+.bilgi-kutusu-ic {
+  max-width: 52rem;
+  padding: 1.5rem;
+  border: 2px solid var(--haki);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+.bilgi-kutusu-ic p:last-child {
+  margin: 0;
+}
+
+.kita-adimlari {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.kita-adimlari li::marker {
+  font-family: var(--font-etiket);
+  color: var(--haki);
+}
+
+
+/* ---------- 10. Alt bilgi ---------- */
 
 .site-footer {
   border-top: var(--kenarlik);
@@ -1245,7 +1668,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 10. Animasyonlar ve hareket tercihi ---------- */
+/* ---------- 11. Animasyonlar ve hareket tercihi ---------- */
 
 @keyframes menu-acil {
   from {
@@ -1284,6 +1707,19 @@ body:has(.detay-penceresi[open]) {
   }
 }
 
+/* Haritada vurgulanan işaretin çevresinde yayılıp kaybolan halka */
+@keyframes isaret-halka {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
 @keyframes kalp-at {
   50% {
     transform: scale(1.3);
@@ -1309,7 +1745,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 11. Medya sorguları ---------- */
+/* ---------- 12. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
 @media (min-width: 640px) {
@@ -1346,6 +1782,21 @@ body:has(.detay-penceresi[open]) {
 
   .degil-kartlari {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tablette harita ekrana sığar, kaydırmaya gerek kalmaz */
+  .harita {
+    min-width: 0;
+  }
+
+  .kaydir-ipucu {
+    display: none;
+  }
+
+  /* Kıta adı solda, dinozorlar sağda */
+  .kita-kart {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: center;
   }
 }
 
@@ -1422,6 +1873,11 @@ body:has(.detay-penceresi[open]) {
 
   .degil-kartlari {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Harita solda, seçilen yer paneli sağda */
+  .harita-duzeni {
+    grid-template-columns: minmax(0, 1fr) 300px;
   }
 
   .alan-arama,
