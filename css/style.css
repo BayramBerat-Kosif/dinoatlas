@@ -1,2 +1,569 @@
-/* DinoAtlas ortak stil dosyası.
-   Tasarım (renkler, yazı tipleri, düzen) Parça 3'te yazılacak. */
+/* =============================================================
+   DinoAtlas ortak stil dosyası
+   Tasarım yönü: "Saha Defteri" (kareli kâğıt, mürekkep, kırmızı kalem)
+
+   İçindekiler
+   1. Değişkenler (açık ve karanlık tema)
+   2. Temel ayarlar
+   3. Yardımcı sınıflar
+   4. Üst bilgi ve menü
+   5. Düğmeler
+   6. Sayfa bölümleri
+   7. Dinozor ızgarası
+   8. Alt bilgi
+   9. Animasyonlar ve hareket tercihi
+   10. Medya sorguları (tablet ve masaüstü)
+   ============================================================= */
+
+
+/* ---------- 1. Değişkenler ---------- */
+
+:root {
+  /* Renkler: açık tema (kâğıt) */
+  --kagit: #FAF7EE;
+  --kart: #FFFDF7;
+  --yuzey: #ECE6D3;
+  --murekkep: #22303B;
+  --murekkep-soluk: #4A5560;
+  --kalem: #B83A26;
+  --kalem-koyu: #8E2A1A;
+  --haki: #5F6B2E;
+  --kare-cizgisi: rgba(34, 48, 59, 0.07);
+
+  /* Yazı tipleri */
+  --font-baslik: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --font-metin: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-etiket: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Ölçüler */
+  --kenarlik: 2px solid var(--murekkep);
+  --kose: 4px;
+  --kare-boyutu: 24px;
+  --icerik-genisligi: 1120px;
+  --gecis: 180ms ease;
+
+  color-scheme: light;
+}
+
+/* Karanlık tema: js/main.js, <html> etiketine "karanlik" sınıfını ekleyince devreye girer */
+:root.karanlik {
+  --kagit: #1B2228;
+  --kart: #222B32;
+  --yuzey: #2C363E;
+  --murekkep: #ECE6D6;
+  --murekkep-soluk: #B4B0A4;
+  --kalem: #F0765E;
+  --kalem-koyu: #F59A87;
+  --haki: #B5C26A;
+  --kare-cizgisi: rgba(236, 230, 214, 0.06);
+
+  color-scheme: dark;
+}
+
+
+/* ---------- 2. Temel ayarlar ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kagit);
+  /* Kareli defter kâğıdı: biri yatay, biri dikey iki ince çizgi */
+  background-image:
+    linear-gradient(var(--kare-cizgisi) 1px, transparent 1px),
+    linear-gradient(90deg, var(--kare-cizgisi) 1px, transparent 1px);
+  background-size: var(--kare-boyutu) var(--kare-boyutu);
+  color: var(--murekkep);
+  font-family: var(--font-metin);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-baslik);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--kalem);
+  text-underline-offset: 3px;
+  transition: color var(--gecis);
+}
+
+a:hover {
+  color: var(--kalem-koyu);
+}
+
+/* Klavyeyle gezinirken odaktaki öğe kırmızı kalemle çevrilir */
+:focus-visible {
+  outline: 3px solid var(--kalem);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--kalem);
+  color: var(--kagit);
+}
+
+
+/* ---------- 3. Yardımcı sınıflar ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--icerik-genisligi);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Ekranda görünmez, ekran okuyucular okur */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "İçeriğe geç" bağlantısı: yalnızca klavyeyle odaklanınca görünür */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--kose);
+  background: var(--murekkep);
+  color: var(--kagit);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--gecis);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--kagit);
+}
+
+/* Defterdeki küçük not başlıkları gibi daktilo yazısı etiket */
+.etiket {
+  margin: 0 0 1rem;
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--haki);
+}
+
+
+/* ---------- 4. Üst bilgi ve menü ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: var(--kenarlik);
+  background: var(--kagit);
+  transition: background-color var(--gecis);
+}
+
+/* Telefonda sıra: logo, tema düğmesi, menü düğmesi; menü alta açılır */
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding-block: 0.5rem;
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--font-baslik);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--murekkep);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--kalem);
+}
+
+.theme-toggle,
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--kart);
+  color: var(--murekkep);
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis), transform var(--gecis);
+}
+
+.theme-toggle:hover,
+.nav-toggle:hover {
+  background: var(--murekkep);
+  color: var(--kagit);
+}
+
+.theme-toggle:active,
+.nav-toggle:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle {
+  order: 2;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Açık temada ay (karanlığa geç), karanlık temada güneş (aydınlığa geç) görünür */
+.tema-ikonu-gunes {
+  display: none;
+}
+
+:root.karanlik .tema-ikonu-gunes {
+  display: block;
+}
+
+:root.karanlik .tema-ikonu-ay {
+  display: none;
+}
+
+.nav-toggle {
+  order: 3;
+}
+
+/* Hamburger simgesi: bir çizgi ve onun üstüne/altına eklenen iki çizgi */
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--gecis), background-color var(--gecis);
+}
+
+.nav-toggle-bar {
+  position: relative;
+}
+
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bar::before {
+  top: -6px;
+}
+
+.nav-toggle-bar::after {
+  top: 6px;
+}
+
+/* Menü açıkken hamburger çarpıya dönüşür */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Telefonda menü kapalı başlar; js/main.js "is-open" sınıfını ekleyince açılır */
+.site-nav {
+  order: 4;
+  flex-basis: 100%;
+  display: none;
+}
+
+.site-nav.is-open {
+  display: block;
+  animation: menu-acil 200ms ease-out;
+}
+
+.site-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  list-style: none;
+}
+
+.site-menu a {
+  display: block;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px dashed var(--murekkep-soluk);
+  font-family: var(--font-etiket);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--murekkep);
+  text-decoration: none;
+}
+
+.site-menu a:hover,
+.site-menu a:focus-visible,
+.site-menu a[aria-current="page"] {
+  color: var(--kalem);
+}
+
+
+/* ---------- 5. Düğmeler ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--murekkep);
+  color: var(--kagit);
+  font-family: var(--font-metin);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--gecis), border-color var(--gecis), color var(--gecis), transform var(--gecis);
+}
+
+.btn:hover {
+  border-color: var(--kalem);
+  background: var(--kalem);
+  color: var(--kagit);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-ikincil {
+  background: var(--kart);
+  color: var(--murekkep);
+}
+
+.btn-ikincil:hover {
+  border-color: var(--murekkep);
+  background: var(--murekkep);
+  color: var(--kagit);
+}
+
+.btn-grubu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+
+/* ---------- 6. Sayfa bölümleri ---------- */
+
+main > section {
+  padding-block: 2.5rem;
+}
+
+.hero {
+  padding-block: 3.5rem 3rem;
+}
+
+.hero p {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  color: var(--murekkep-soluk);
+}
+
+.hero .etiket {
+  font-size: 0.8125rem;
+  color: var(--haki);
+}
+
+/* İç sayfaların başlık alanı: altında kesik çizgi, defterde yeni sayfa gibi */
+.sayfa-baslik {
+  border-bottom: 2px dashed var(--murekkep);
+}
+
+.sayfa-baslik p {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--murekkep-soluk);
+}
+
+
+/* ---------- 7. Dinozor ızgarası ---------- */
+
+/* Kart sayısı ekran genişliğine göre kendiliğinden ayarlanır */
+.dino-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+
+/* ---------- 8. Alt bilgi ---------- */
+
+.site-footer {
+  border-top: var(--kenarlik);
+  background: var(--kagit);
+  padding-block: 1.5rem;
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  color: var(--murekkep-soluk);
+  transition: background-color var(--gecis);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ---------- 9. Animasyonlar ve hareket tercihi ---------- */
+
+@keyframes menu-acil {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cihazında "hareketi azalt" seçili olanlar için animasyonlar kapanır */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------- 10. Medya sorguları ---------- */
+
+/* Tablet: 640px ve üstü */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .hero {
+    padding-block: 5rem 4rem;
+  }
+
+  .dino-grid {
+    gap: 2rem;
+  }
+}
+
+/* Masaüstü: 960px ve üstü; menü yatay olur, hamburger gizlenir */
+@media (min-width: 960px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    order: 2;
+    flex-basis: auto;
+    display: block;
+  }
+
+  .theme-toggle {
+    order: 3;
+    margin-left: 0.75rem;
+  }
+
+  .site-menu {
+    flex-direction: row;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .site-menu a {
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.875rem;
+  }
+
+  .site-menu a[aria-current="page"] {
+    border-bottom-color: var(--kalem);
+  }
+
+  .hero {
+    padding-block: 6rem 5rem;
+  }
+}

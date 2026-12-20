@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DinoAtlas: dinozorları dönemlerine, fosil yerlerine ve boylarına göre keşfet.">
   <title>DinoAtlas · Dinozorları Keşfet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -31,7 +35,9 @@
       </nav>
 
       <button class="theme-toggle" type="button" aria-pressed="false">
-        <span class="visually-hidden">Karanlık modu aç/kapat</span>
+        <span class="visually-hidden">Karanlık mod</span>
+        <svg class="tema-ikonu-ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        <svg class="tema-ikonu-gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
       </button>
     </div>
   </header>
@@ -39,9 +45,13 @@
   <main id="icerik">
     <section class="hero" aria-labelledby="hero-baslik">
       <div class="container">
+        <p class="etiket">Saha notu No. 001 · 24 tür, 7 kıta</p>
         <h1 id="hero-baslik">Dinozorların dünyasına yolculuk</h1>
         <p>24 dinozoru dönemlerine, fosillerinin bulunduğu yerlere ve boylarına göre keşfet.</p>
-        <a class="btn" href="dinozorlar.html">Dinozorları gör</a>
+        <div class="btn-grubu">
+          <a class="btn" href="dinozorlar.html">Dinozorları gör</a>
+          <a class="btn btn-ikincil" href="harita.html">Fosil haritası</a>
+        </div>
       </div>
     </section>
 
