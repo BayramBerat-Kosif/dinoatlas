@@ -1,0 +1,8 @@
+# Ödev yönergesi depoya konmuyor
+*.pdf
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
