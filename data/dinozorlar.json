@@ -1,0 +1,445 @@
+[
+  {
+    "id": "eoraptor",
+    "ad": "Eoraptor",
+    "bilimselAd": "Eoraptor lunensis",
+    "adinAnlami": "Şafak yağmacısı",
+    "adlandirmaYili": 1993,
+    "donem": "Trias",
+    "yasadigiZaman": { "baslangic": 231, "bitis": 229 },
+    "beslenme": "Hepçil",
+    "boy": 1,
+    "agirlik": 10,
+    "fosilYerleri": [
+      { "yer": "Ischigualasto, San Juan", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -30.0, "boylam": -67.9 }
+    ],
+    "ozelBilgi": "Bilinen en eski dinozorlardan biri: yaklaşık 231 milyon yıl önce yaşadı. Bir köpek büyüklüğündeydi ve hem et hem bitki yiyebiliyordu.",
+    "wikipedia": "Eoraptor",
+    "sesVar": false
+  },
+  {
+    "id": "herrerasaurus",
+    "ad": "Herrerasaurus",
+    "bilimselAd": "Herrerasaurus ischigualastensis",
+    "adinAnlami": "Herrera'nın kertenkelesi",
+    "adlandirmaYili": 1963,
+    "donem": "Trias",
+    "yasadigiZaman": { "baslangic": 231, "bitis": 229 },
+    "beslenme": "Etçil",
+    "boy": 6,
+    "agirlik": 350,
+    "fosilYerleri": [
+      { "yer": "Ischigualasto, San Juan", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -30.2, "boylam": -67.7 }
+    ],
+    "ozelBilgi": "İlk fosilini bulan yerel çoban Victorino Herrera'nın adını taşıyor. Dinozorların ilk büyük avcılarından biriydi.",
+    "wikipedia": "Herrerasaurus",
+    "sesVar": false
+  },
+  {
+    "id": "plateosaurus",
+    "ad": "Plateosaurus",
+    "bilimselAd": "Plateosaurus trossingensis",
+    "adinAnlami": "Yassı kertenkele",
+    "adlandirmaYili": 1837,
+    "donem": "Trias",
+    "yasadigiZaman": { "baslangic": 214, "bitis": 204 },
+    "beslenme": "Otçul",
+    "boy": 8,
+    "agirlik": 2000,
+    "fosilYerleri": [
+      { "yer": "Trossingen", "ulke": "Almanya", "kita": "Avrupa", "enlem": 48.07, "boylam": 8.64 },
+      { "yer": "Frick", "ulke": "İsviçre", "kita": "Avrupa", "enlem": 47.51, "boylam": 8.01 }
+    ],
+    "ozelBilgi": "Avrupa'da 100'den fazla iskeleti bulundu; bu yüzden en iyi tanınan Trias dinozorlarından biri. Uzun boyunlu dev otçulların erken akrabasıydı.",
+    "wikipedia": "Plateosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "coelophysis",
+    "ad": "Coelophysis",
+    "bilimselAd": "Coelophysis bauri",
+    "adinAnlami": "İçi boş yapı",
+    "adlandirmaYili": 1889,
+    "donem": "Trias",
+    "yasadigiZaman": { "baslangic": 215, "bitis": 208 },
+    "beslenme": "Etçil",
+    "boy": 3,
+    "agirlik": 20,
+    "fosilYerleri": [
+      { "yer": "Ghost Ranch, New Mexico", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 36.33, "boylam": -106.47 }
+    ],
+    "ozelBilgi": "Adını içi boş, hafif kemiklerinden alıyor. 1998'de bir Coelophysis kafatası fosili uzay mekiği Endeavour ile uzaya götürüldü.",
+    "wikipedia": "Coelophysis",
+    "sesVar": false
+  },
+  {
+    "id": "dilophosaurus",
+    "ad": "Dilophosaurus",
+    "bilimselAd": "Dilophosaurus wetherilli",
+    "adinAnlami": "İki ibikli kertenkele",
+    "adlandirmaYili": 1970,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 196, "bitis": 183 },
+    "beslenme": "Etçil",
+    "boy": 7,
+    "agirlik": 400,
+    "fosilYerleri": [
+      { "yer": "Kayenta Formasyonu, Arizona", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 36.13, "boylam": -111.24 }
+    ],
+    "ozelBilgi": "Jurassic Park'taki boyun yakalı, zehir tüküren hâli tamamen kurgu. Gerçekte zehir tükürdüğüne dair hiçbir kanıt yok ve filmdekinden çok daha büyüktü.",
+    "wikipedia": "Dilophosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "cryolophosaurus",
+    "ad": "Cryolophosaurus",
+    "bilimselAd": "Cryolophosaurus ellioti",
+    "adinAnlami": "Soğuk ibikli kertenkele",
+    "adlandirmaYili": 1994,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 194, "bitis": 188 },
+    "beslenme": "Etçil",
+    "boy": 6.5,
+    "agirlik": 465,
+    "fosilYerleri": [
+      { "yer": "Kirkpatrick Dağı", "ulke": "Antarktika", "kita": "Antarktika", "enlem": -84.33, "boylam": 164.75 }
+    ],
+    "ozelBilgi": "Antarktika'da bulunup adlandırılan ilk etçil dinozor. Başındaki yana doğru kıvrık ibik Elvis Presley'in saçına benzetildiği için \"Elvisaurus\" lakabı takıldı.",
+    "wikipedia": "Cryolophosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "megalosaurus",
+    "ad": "Megalosaurus",
+    "bilimselAd": "Megalosaurus bucklandii",
+    "adinAnlami": "Büyük kertenkele",
+    "adlandirmaYili": 1824,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 168, "bitis": 166 },
+    "beslenme": "Etçil",
+    "boy": 6,
+    "agirlik": 700,
+    "fosilYerleri": [
+      { "yer": "Stonesfield, Oxfordshire", "ulke": "İngiltere", "kita": "Avrupa", "enlem": 51.85, "boylam": -1.43 }
+    ],
+    "ozelBilgi": "Bilimsel olarak adlandırılan ilk dinozor (1824). O sırada \"dinozor\" kelimesi bile yoktu; bu kelime 1842'de ortaya çıktı.",
+    "wikipedia": "Megalosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "stegosaurus",
+    "ad": "Stegosaurus",
+    "bilimselAd": "Stegosaurus stenops",
+    "adinAnlami": "Çatılı kertenkele",
+    "adlandirmaYili": 1877,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 155, "bitis": 145 },
+    "beslenme": "Otçul",
+    "boy": 9,
+    "agirlik": 5000,
+    "fosilYerleri": [
+      { "yer": "Garden Park, Colorado", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 38.55, "boylam": -105.22 },
+      { "yer": "Como Bluff, Wyoming", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 41.87, "boylam": -106.07 }
+    ],
+    "ozelBilgi": "T. rex'ten yaklaşık 80 milyon yıl önce yaşadı. Yani T. rex zaman olarak Stegosaurus'a değil, bize daha yakın!",
+    "wikipedia": "Stegosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "allosaurus",
+    "ad": "Allosaurus",
+    "bilimselAd": "Allosaurus fragilis",
+    "adinAnlami": "Farklı kertenkele",
+    "adlandirmaYili": 1877,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 155, "bitis": 145 },
+    "beslenme": "Etçil",
+    "boy": 9,
+    "agirlik": 2000,
+    "fosilYerleri": [
+      { "yer": "Cleveland-Lloyd Ocağı, Utah", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 39.32, "boylam": -110.69 },
+      { "yer": "Lourinhã", "ulke": "Portekiz", "kita": "Avrupa", "enlem": 39.24, "boylam": -9.31 }
+    ],
+    "ozelBilgi": "Jura döneminin baş avcısıydı. Utah'taki tek bir fosil ocağında en az 46 Allosaurus'un kemikleri bulundu.",
+    "wikipedia": "Allosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "diplodocus",
+    "ad": "Diplodocus",
+    "bilimselAd": "Diplodocus carnegii",
+    "adinAnlami": "Çift kiriş",
+    "adlandirmaYili": 1878,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 154, "bitis": 152 },
+    "beslenme": "Otçul",
+    "boy": 26,
+    "agirlik": 15000,
+    "fosilYerleri": [
+      { "yer": "Sheep Creek, Wyoming", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 41.95, "boylam": -106.3 },
+      { "yer": "Dinosaur Ulusal Anıtı, Utah", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 40.44, "boylam": -109.3 }
+    ],
+    "ozelBilgi": "\"Dippy\" adlı iskeletinin kopyaları 1900'lerin başında Londra, Paris ve Berlin gibi şehirlerdeki müzelere hediye edildi. Dünyada en çok görülmüş dinozor iskeletlerinden biri.",
+    "wikipedia": "Diplodocus",
+    "sesVar": false
+  },
+  {
+    "id": "brachiosaurus",
+    "ad": "Brachiosaurus",
+    "bilimselAd": "Brachiosaurus altithorax",
+    "adinAnlami": "Kol kertenkelesi",
+    "adlandirmaYili": 1903,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 154, "bitis": 153 },
+    "beslenme": "Otçul",
+    "boy": 22,
+    "agirlik": 40000,
+    "fosilYerleri": [
+      { "yer": "Riggs Hill, Colorado", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 39.03, "boylam": -108.63 }
+    ],
+    "ozelBilgi": "Ön bacakları arka bacaklarından uzundu, adı da buradan geliyor. Bu yüzden gövdesi zürafa gibi geriye doğru eğimliydi.",
+    "wikipedia": "Brachiosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "giraffatitan",
+    "ad": "Giraffatitan",
+    "bilimselAd": "Giraffatitan brancai",
+    "adinAnlami": "Dev zürafa",
+    "adlandirmaYili": 1988,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 150, "bitis": 145 },
+    "beslenme": "Otçul",
+    "boy": 22,
+    "agirlik": 34000,
+    "fosilYerleri": [
+      { "yer": "Tendaguru", "ulke": "Tanzanya", "kita": "Afrika", "enlem": -9.73, "boylam": 39.23 }
+    ],
+    "ozelBilgi": "Berlin Doğa Tarihi Müzesi'ndeki 13 metreyi aşan iskeleti, dünyada sergilenen en yüksek dinozor iskeletlerinden biri.",
+    "wikipedia": "Giraffatitan",
+    "sesVar": false
+  },
+  {
+    "id": "mamenchisaurus",
+    "ad": "Mamenchisaurus",
+    "bilimselAd": "Mamenchisaurus sinocanadorum",
+    "adinAnlami": "Mamenxi kertenkelesi",
+    "adlandirmaYili": 1954,
+    "donem": "Jura",
+    "yasadigiZaman": { "baslangic": 160, "bitis": 145 },
+    "beslenme": "Otçul",
+    "boy": 22,
+    "agirlik": 20000,
+    "fosilYerleri": [
+      { "yer": "Yibin, Sichuan", "ulke": "Çin", "kita": "Asya", "enlem": 28.77, "boylam": 104.63 },
+      { "yer": "Junggar Havzası, Sincan", "ulke": "Çin", "kita": "Asya", "enlem": 45.0, "boylam": 88.9 }
+    ],
+    "ozelBilgi": "Boynu yaklaşık 15 metreydi; bu, bilinen tüm hayvanlar arasında en uzun boyun. İlk fosili Çin'de bir otoyol inşaatı sırasında bulundu.",
+    "wikipedia": "Mamenchisaurus",
+    "sesVar": false
+  },
+  {
+    "id": "tyrannosaurus",
+    "ad": "Tyrannosaurus rex",
+    "bilimselAd": "Tyrannosaurus rex",
+    "adinAnlami": "Tiran kertenkelelerin kralı",
+    "adlandirmaYili": 1905,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 68, "bitis": 66 },
+    "beslenme": "Etçil",
+    "boy": 12.3,
+    "agirlik": 8800,
+    "fosilYerleri": [
+      { "yer": "Hell Creek, Montana", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 47.6, "boylam": -106.9 },
+      { "yer": "Eastend, Saskatchewan", "ulke": "Kanada", "kita": "Kuzey Amerika", "enlem": 49.5, "boylam": -108.8 }
+    ],
+    "ozelBilgi": "Isırma kuvveti en az 35.000 newton olarak hesaplanıyor; karada yaşamış hayvanlar arasında en güçlü ısırıklardan biri. Kemikleri bile kırarak yiyebiliyordu.",
+    "wikipedia": "Tyrannosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "triceratops",
+    "ad": "Triceratops",
+    "bilimselAd": "Triceratops horridus",
+    "adinAnlami": "Üç boynuzlu yüz",
+    "adlandirmaYili": 1889,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 68, "bitis": 66 },
+    "beslenme": "Otçul",
+    "boy": 9,
+    "agirlik": 9000,
+    "fosilYerleri": [
+      { "yer": "Lance Formasyonu, Wyoming", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 43.0, "boylam": -104.4 },
+      { "yer": "Denver, Colorado", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 39.74, "boylam": -104.99 }
+    ],
+    "ozelBilgi": "1887'de Denver yakınında bulunan ilk boynuzları, ünlü paleontolog O. C. Marsh dev bir bizona ait sanmıştı.",
+    "wikipedia": "Triceratops",
+    "sesVar": false
+  },
+  {
+    "id": "ankylosaurus",
+    "ad": "Ankylosaurus",
+    "bilimselAd": "Ankylosaurus magniventris",
+    "adinAnlami": "Kaynaşmış kertenkele",
+    "adlandirmaYili": 1908,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 68, "bitis": 66 },
+    "beslenme": "Otçul",
+    "boy": 8,
+    "agirlik": 6000,
+    "fosilYerleri": [
+      { "yer": "Hell Creek, Montana", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 46.9, "boylam": -106.2 },
+      { "yer": "Scollard Formasyonu, Alberta", "ulke": "Kanada", "kita": "Kuzey Amerika", "enlem": 51.7, "boylam": -113.2 }
+    ],
+    "ozelBilgi": "Sırtı kemik plaklarla kaplı canlı bir tanktı. Kuyruğunun ucundaki kemik topuzla saldırganlara güçlü darbeler indirebiliyordu.",
+    "wikipedia": "Ankylosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "parasaurolophus",
+    "ad": "Parasaurolophus",
+    "bilimselAd": "Parasaurolophus walkeri",
+    "adinAnlami": "Saurolophus'a yakın",
+    "adlandirmaYili": 1922,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 76.5, "bitis": 73 },
+    "beslenme": "Otçul",
+    "boy": 9.5,
+    "agirlik": 2500,
+    "fosilYerleri": [
+      { "yer": "Red Deer Nehri, Alberta", "ulke": "Kanada", "kita": "Kuzey Amerika", "enlem": 50.76, "boylam": -111.5 },
+      { "yer": "Kirtland Formasyonu, New Mexico", "ulke": "ABD", "kita": "Kuzey Amerika", "enlem": 36.3, "boylam": -108.2 }
+    ],
+    "ozelBilgi": "Kafasındaki uzun ibik, içi boş borularla doluydu. Bilim insanları ibiğin bilgisayar modelini yaparak çıkarabileceği sesi canlandırdı: borazana benzeyen derin bir ses.",
+    "wikipedia": "Parasaurolophus",
+    "sesVar": true
+  },
+  {
+    "id": "velociraptor",
+    "ad": "Velociraptor",
+    "bilimselAd": "Velociraptor mongoliensis",
+    "adinAnlami": "Hızlı yağmacı",
+    "adlandirmaYili": 1924,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 75, "bitis": 71 },
+    "beslenme": "Etçil",
+    "boy": 2,
+    "agirlik": 15,
+    "fosilYerleri": [
+      { "yer": "Bayanzag (Alevli Kayalıklar)", "ulke": "Moğolistan", "kita": "Asya", "enlem": 44.14, "boylam": 103.72 }
+    ],
+    "ozelBilgi": "Filmlerdeki gibi insan boyunda değil, hindi büyüklüğündeydi ve tüylüydü. Bir Protoceratops ile boğuşurken fosilleşmiş bir Velociraptor bulundu: \"Savaşan Dinozorlar\".",
+    "wikipedia": "Velociraptor",
+    "sesVar": false
+  },
+  {
+    "id": "therizinosaurus",
+    "ad": "Therizinosaurus",
+    "bilimselAd": "Therizinosaurus cheloniformis",
+    "adinAnlami": "Tırpan kertenkelesi",
+    "adlandirmaYili": 1954,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 70, "bitis": 68 },
+    "beslenme": "Otçul",
+    "boy": 10,
+    "agirlik": 5000,
+    "fosilYerleri": [
+      { "yer": "Nemegt Formasyonu", "ulke": "Moğolistan", "kita": "Asya", "enlem": 43.6, "boylam": 100.8 }
+    ],
+    "ozelBilgi": "Pençeleri 50 santimetreyi aşıyordu; bilinen tüm kara hayvanlarının en uzun pençeleri. İlk fosilleri bulunduğunda dev bir kaplumbağaya ait sanıldı.",
+    "wikipedia": "Therizinosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "spinosaurus",
+    "ad": "Spinosaurus",
+    "bilimselAd": "Spinosaurus aegyptiacus",
+    "adinAnlami": "Dikenli kertenkele",
+    "adlandirmaYili": 1915,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 99, "bitis": 93.5 },
+    "beslenme": "Etçil",
+    "boy": 14,
+    "agirlik": 7400,
+    "fosilYerleri": [
+      { "yer": "Bahariya Vahası", "ulke": "Mısır", "kita": "Afrika", "enlem": 28.35, "boylam": 28.86 },
+      { "yer": "Kem Kem", "ulke": "Fas", "kita": "Afrika", "enlem": 30.9, "boylam": -4.0 }
+    ],
+    "ozelBilgi": "Bilinen en uzun etçil dinozorlardan; zamanının çoğunu suda balık avlayarak geçiriyordu. Mısır'da bulunan ilk fosilleri, 1944'te Münih'teki müze bombalanınca yok oldu.",
+    "wikipedia": "Spinosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "argentinosaurus",
+    "ad": "Argentinosaurus",
+    "bilimselAd": "Argentinosaurus huinculensis",
+    "adinAnlami": "Arjantin kertenkelesi",
+    "adlandirmaYili": 1993,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 96, "bitis": 92 },
+    "beslenme": "Otçul",
+    "boy": 35,
+    "agirlik": 70000,
+    "fosilYerleri": [
+      { "yer": "Plaza Huincul, Neuquén", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -38.93, "boylam": -69.2 }
+    ],
+    "ozelBilgi": "Karada yaşamış bilinen en ağır hayvanlardan biri. İlk kemiğini 1987'de bulan çiftçi, onu taşlaşmış bir ağaç kütüğü sandı.",
+    "wikipedia": "Argentinosaurus",
+    "sesVar": false
+  },
+  {
+    "id": "carnotaurus",
+    "ad": "Carnotaurus",
+    "bilimselAd": "Carnotaurus sastrei",
+    "adinAnlami": "Etçil boğa",
+    "adlandirmaYili": 1985,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 72, "bitis": 69 },
+    "beslenme": "Etçil",
+    "boy": 8,
+    "agirlik": 1500,
+    "fosilYerleri": [
+      { "yer": "Chubut", "ulke": "Arjantin", "kita": "Güney Amerika", "enlem": -42.6, "boylam": -67.4 }
+    ],
+    "ozelBilgi": "Gözlerinin üstünde boğa gibi iki boynuzu vardı ve kolları T. rex'inkinden bile kısaydı. Fosilinde derisinin izleri de korunmuş.",
+    "wikipedia": "Carnotaurus",
+    "sesVar": false
+  },
+  {
+    "id": "iguanodon",
+    "ad": "Iguanodon",
+    "bilimselAd": "Iguanodon bernissartensis",
+    "adinAnlami": "İguana dişi",
+    "adlandirmaYili": 1825,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 126, "bitis": 122 },
+    "beslenme": "Otçul",
+    "boy": 10,
+    "agirlik": 4000,
+    "fosilYerleri": [
+      { "yer": "Bernissart", "ulke": "Belçika", "kita": "Avrupa", "enlem": 50.47, "boylam": 3.65 },
+      { "yer": "Sussex", "ulke": "İngiltere", "kita": "Avrupa", "enlem": 51.0, "boylam": -0.14 }
+    ],
+    "ozelBilgi": "Adlandırılan ikinci dinozor. Onu tanımlayan Gideon Mantell, başparmağındaki sivri dikeni burnunun üstünde duran bir boynuz sanmıştı.",
+    "wikipedia": "Iguanodon",
+    "sesVar": false
+  },
+  {
+    "id": "muttaburrasaurus",
+    "ad": "Muttaburrasaurus",
+    "bilimselAd": "Muttaburrasaurus langdoni",
+    "adinAnlami": "Muttaburra kertenkelesi",
+    "adlandirmaYili": 1981,
+    "donem": "Kretase",
+    "yasadigiZaman": { "baslangic": 112, "bitis": 100 },
+    "beslenme": "Otçul",
+    "boy": 8,
+    "agirlik": 2800,
+    "fosilYerleri": [
+      { "yer": "Muttaburra, Queensland", "ulke": "Avustralya", "kita": "Avustralya", "enlem": -22.6, "boylam": 144.55 }
+    ],
+    "ozelBilgi": "Avustralya'da bulunan en eksiksiz dinozor iskeletlerinden biri. Burnundaki içi boş çıkıntıyı ses çıkarmak için kullanmış olabilir.",
+    "wikipedia": "Muttaburrasaurus",
+    "sesVar": false
+  }
+]
