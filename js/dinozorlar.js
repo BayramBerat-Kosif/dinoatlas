@@ -121,7 +121,7 @@ function kartOlustur(dino) {
   );
 
   const olculer = elemanOlustur('dl', 'olculer');
-  tanimEkle(olculer, 'Boy', boyYazisi(dino.boy));
+  tanimEkle(olculer, 'Uzunluk', boyYazisi(dino.boy));
   tanimEkle(olculer, 'Ağırlık', agirlikYazisi(dino.agirlik));
   tanimEkle(olculer, 'Yaşadığı', zamanOgesi(dino.yasadigiZaman));
 
@@ -304,7 +304,7 @@ function detayBilgileriniDoldur(dino) {
 
   detayBilgiler.replaceChildren();
   tanimEkle(detayBilgiler, 'Yaşadığı dönem', dino.donem + ', ' + zamanAraligi(dino.yasadigiZaman) + ' milyon yıl önce');
-  tanimEkle(detayBilgiler, 'Boy / ağırlık', boyYazisi(dino.boy) + ' / ' + agirlikYazisi(dino.agirlik));
+  tanimEkle(detayBilgiler, 'Uzunluk / ağırlık', boyYazisi(dino.boy) + ' / ' + agirlikYazisi(dino.agirlik));
   tanimEkle(detayBilgiler, 'Adlandırıldığı yıl', String(dino.adlandirmaYili));
   tanimEkle(detayBilgiler, 'Fosil bulunan yerler', fosilYerleri).classList.add('tam-genislik');
   tanimEkle(detayBilgiler, 'Bu türü özel yapan ne?', dino.ozelBilgi).classList.add('tam-genislik');
