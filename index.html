@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/veri.js" defer></script>
+  <script src="js/arayuz.js" defer></script>
+  <script src="js/anasayfa.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -56,24 +59,102 @@
       </div>
     </section>
 
+    <!-- Günün dinozoru: içeriği js/anasayfa.js, data/dinozorlar.json dosyasından oluşturur -->
     <section class="gunun-dinozoru" aria-labelledby="gunun-baslik">
       <div class="container">
-        <h2 id="gunun-baslik">Günün dinozoru</h2>
-        <!-- Parça 5: data/dinozorlar.json'dan her gün farklı bir dinozor gösterilecek -->
+        <div class="bolum-ust">
+          <h2 id="gunun-baslik">Günün dinozoru</h2>
+          <p class="etiket" id="gunun-tarih">Her gün başka bir tür</p>
+        </div>
+
+        <div id="gunun-durum" class="durum" aria-live="polite"></div>
+        <div id="gunun-icerik"></div>
+
+        <div class="btn-grubu">
+          <button class="btn btn-ikincil" id="rastgele-dugme" type="button" disabled>Rastgele bir dinozor göster</button>
+          <button class="btn btn-ikincil" id="gunune-don-dugme" type="button" hidden>Günün dinozoruna dön</button>
+        </div>
       </div>
     </section>
 
     <section class="donemler" aria-labelledby="donemler-baslik">
       <div class="container">
         <h2 id="donemler-baslik">Üç dönem, 165 milyon yıl</h2>
-        <!-- Parça 5: Trias, Jura ve Kretase dönemlerinin kısa tanıtımı -->
+        <p class="bolum-giris">Mezozoik Çağ 252 milyon yıl önce başladı, 66 milyon yıl önce bitti. İlk dinozorlar yaklaşık 231 milyon yıl önce ortaya çıktı ve 165 milyon yıl boyunca karaların hâkimi oldu.</p>
+
+        <!-- Şerit: her dönemin genişliği, sürdüğü milyon yıl ile orantılı (51, 56 ve 79) -->
+        <div class="zaman-seridi" role="img" aria-label="Trias 51, Jura 56, Kretase 79 milyon yıl sürdü">
+          <span class="donem-trias" data-baslangic="252">Trias</span>
+          <span class="donem-jura" data-baslangic="201">Jura</span>
+          <span class="donem-kretase" data-baslangic="145">Kretase</span>
+        </div>
+
+        <div class="donem-kartlari">
+          <article class="donem-kart donem-trias">
+            <p class="etiket">252–201 milyon yıl önce</p>
+            <h3>Trias</h3>
+            <p>Dünya tarihinin en büyük yok oluşunun ardından başladı. Bütün kıtalar Pangea adlı tek bir süper kıtaydı ve iklim sıcak, kuraktı. İlk dinozorlar bu dönemde ortaya çıktı; çoğu küçük ve çevikti.</p>
+            <a class="btn btn-kucuk btn-ikincil" href="dinozorlar.html?donem=Trias">Trias dinozorları <span data-donem-sayisi="Trias"></span></a>
+          </article>
+
+          <article class="donem-kart donem-jura">
+            <p class="etiket">201–145 milyon yıl önce</p>
+            <h3>Jura</h3>
+            <p>Pangea kuzeyde Lavrasya, güneyde Gondvana olarak ikiye ayrılmaya başladı. İklim nemlendi, ormanlar büyüdü. Uzun boyunlu dev otçulların çağıydı; ilk kuşlar da bu dönemin sonunda göründü.</p>
+            <a class="btn btn-kucuk btn-ikincil" href="dinozorlar.html?donem=Jura">Jura dinozorları <span data-donem-sayisi="Jura"></span></a>
+          </article>
+
+          <article class="donem-kart donem-kretase">
+            <p class="etiket">145–66 milyon yıl önce</p>
+            <h3>Kretase</h3>
+            <p>Kıtalar bugünkü yerlerine yaklaştı ve çiçekli bitkiler yayıldı. T. rex ve Triceratops bu dönemde yaşadı. Dönem, Meksika'daki Chicxulub'a düşen bir asteroitle sona erdi.</p>
+            <a class="btn btn-kucuk btn-ikincil" href="dinozorlar.html?donem=Kretase">Kretase dinozorları <span data-donem-sayisi="Kretase"></span></a>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="dinozor-degil" aria-labelledby="degil-baslik">
       <div class="container">
         <h2 id="degil-baslik">Bunlar dinozor değil!</h2>
-        <!-- Parça 5: Pterosaurlar, Mosasaurus ve Plesiosaurlar -->
+        <p class="bolum-giris">Dinozorlar karada yaşardı ve bacakları gövdelerinin altında dimdik dururdu. O dönemin denizlerinde yüzen ve gökyüzünde süzülen dev sürüngenler ise başka dallardan geliyordu.</p>
+
+        <div class="degil-kartlari">
+          <article class="degil-kart">
+            <span class="degil-damga" aria-hidden="true">Dinozor değil</span>
+            <h3>Pterosaurlar</h3>
+            <p class="etiket">Uçan sürüngenler · Trias–Kretase</p>
+            <p>Dinozorların yakın akrabasıydılar ama ayrı bir daldılar. Kanatları, çok uzun dördüncü parmaklarına gerili bir deri zardı. Quetzalcoatlus'un kanat açıklığı 10 metreyi buluyordu.</p>
+          </article>
+
+          <article class="degil-kart">
+            <span class="degil-damga" aria-hidden="true">Dinozor değil</span>
+            <h3>Mosasaurus</h3>
+            <p class="etiket">Deniz sürüngeni · Kretase sonu</p>
+            <p>Kretase'nin son milyonlarca yılında denizlerin en büyük avcılarından biriydi. Dinozorlardan çok bugünkü kertenkelelere ve yılanlara akrabaydı.</p>
+          </article>
+
+          <article class="degil-kart">
+            <span class="degil-damga" aria-hidden="true">Dinozor değil</span>
+            <h3>Plesiosaurlar</h3>
+            <p class="etiket">Deniz sürüngenleri · Trias sonu–Kretase</p>
+            <p>Uzun boyunları, küçük başları ve kürek gibi dört yüzgeçleri vardı. Dinozorlarla aynı dönemde yaşadılar ama hiç karaya çıkmayan ayrı bir sürüngen grubuydular.</p>
+          </article>
+
+          <article class="degil-kart">
+            <span class="degil-damga" aria-hidden="true">Dinozor değil</span>
+            <h3>Dimetrodon</h3>
+            <p class="etiket">Sinapsit · Permiyen</p>
+            <p>Sırtındaki yelkenle sık sık dinozor sanılır. Oysa ilk dinozorlardan 40 milyon yıldan daha önce yaşadı ve dinozorlardan çok memelilere akrabaydı.</p>
+          </article>
+
+          <article class="degil-kart degil-kart-ters">
+            <span class="degil-damga" aria-hidden="true">Dinozor!</span>
+            <h3>Ama kuşlar dinozor</h3>
+            <p class="etiket">Sürpriz · bugün hâlâ yaşıyorlar</p>
+            <p>Kuşlar, etçil teropod dinozorların bir kolundan evrimleşti; Velociraptor onların yakın akrabalarından biri. 66 milyon yıl önceki yok oluştan kurtulan tek dinozor kolu onlardır. Yani pencerenin önündeki serçe de bir dinozor.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>

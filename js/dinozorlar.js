@@ -255,11 +255,7 @@ function detayBilgileriniDoldur(dino) {
   detayResim.width = dino.gorsel.genislik;
   detayResim.height = dino.gorsel.yukseklik;
 
-  const kaynakBaglantisi = elemanOlustur('a', null, dino.gorsel.yazar + ', ' + dino.gorsel.lisans);
-  kaynakBaglantisi.href = dino.gorsel.kaynak;
-  kaynakBaglantisi.target = '_blank';
-  kaynakBaglantisi.rel = 'noopener';
-  detayGorselKaynak.replaceChildren('Görsel: ', kaynakBaglantisi, ' · Wikimedia Commons');
+  detayGorselKaynak.replaceChildren(...gorselAtfiOlustur(dino));
 }
 
 function vikipediYukleniyor() {

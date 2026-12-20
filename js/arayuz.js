@@ -63,6 +63,16 @@ function gorselOlustur(dino, sinif) {
   return resim;
 }
 
+// Fotoğrafın altına yazılan atıf: "Görsel: yazar, lisans · Wikimedia Commons"
+// (CC BY ve CC BY-SA lisansları, fotoğrafın sahibinin adının yazılmasını ister)
+function gorselAtfiOlustur(dino) {
+  const baglanti = elemanOlustur('a', null, dino.gorsel.yazar + ', ' + dino.gorsel.lisans);
+  baglanti.href = dino.gorsel.kaynak;
+  baglanti.target = '_blank';
+  baglanti.rel = 'noopener';
+  return ['Görsel: ', baglanti, ' · Wikimedia Commons'];
+}
+
 // Yükleniyor, hata ya da bilgi mesajı gösterir; istenirse "Tekrar dene" düğmesi ekler
 function durumGoster(kutu, tur, mesaj, tekrarDene) {
   kutu.className = 'durum durum-' + tur;

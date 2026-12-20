@@ -9,10 +9,11 @@
    4. Üst bilgi ve menü
    5. Düğmeler
    6. Sayfa bölümleri
-   7. Dinozorlar sayfası (filtreler, kartlar, detay penceresi)
-   8. Alt bilgi
-   9. Animasyonlar ve hareket tercihi
-   10. Medya sorguları (tablet ve masaüstü)
+   7. Ana sayfa (günün dinozoru, dönemler, "dinozor değil" kutusu)
+   8. Dinozorlar sayfası (filtreler, kartlar, detay penceresi)
+   9. Alt bilgi
+   10. Animasyonlar ve hareket tercihi
+   11. Medya sorguları (tablet ve masaüstü)
    ============================================================= */
 
 
@@ -122,6 +123,11 @@ p {
   margin: 0 0 1em;
 }
 
+/* "hidden" özelliği verilen öğe, display değeri ne olursa olsun gizlenir */
+[hidden] {
+  display: none !important;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -201,6 +207,19 @@ a:hover {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--haki);
+}
+
+/* Dönem renkleri: kartlarda, damgalarda ve zaman şeridinde kullanılır */
+.donem-trias {
+  --donem-rengi: var(--haki);
+}
+
+.donem-jura {
+  --donem-rengi: var(--murekkep-soluk);
+}
+
+.donem-kretase {
+  --donem-rengi: var(--kalem);
 }
 
 
@@ -406,6 +425,13 @@ a:hover {
   transform: translateY(0);
 }
 
+/* Veri yüklenene kadar basılamayan düğme */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .btn-ikincil {
   background: var(--kart);
   color: var(--murekkep);
@@ -459,9 +485,281 @@ main > section {
 }
 
 
-/* ---------- 7. Dinozorlar sayfası ---------- */
+/* ---------- 7. Ana sayfa ---------- */
 
-/* 7a. Filtre formu */
+/* Bölüm başlığı ve yanındaki etiket aynı satırda, altında kesik çizgi */
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--murekkep);
+}
+
+.bolum-ust h2,
+.bolum-ust .etiket {
+  margin-bottom: 0.5rem;
+}
+
+.bolum-giris {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  color: var(--murekkep-soluk);
+}
+
+/* 7a. Günün dinozoru: telefonda fotoğraf üstte, masaüstünde solda (bkz. medya sorguları) */
+.gunun-kart {
+  display: grid;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--kart);
+  overflow: hidden;
+  animation: kart-gel 300ms ease-out;
+}
+
+.gunun-gorsel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-bottom: 2px dashed var(--murekkep);
+  background: var(--yuzey);
+}
+
+/* Fotoğrafı deftere tutturan yarı saydam bant */
+.gunun-gorsel::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: -18px;
+  z-index: 1;
+  width: 90px;
+  height: 22px;
+  background: rgba(214, 186, 110, 0.6);
+  transform: rotate(-35deg);
+}
+
+.gunun-gorsel img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gunun-gorsel img.sigdir {
+  object-fit: contain;
+}
+
+.gunun-gorsel figcaption {
+  padding: 0.375rem 0.75rem;
+  border-top: 2px dashed var(--murekkep);
+  background: var(--kart);
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  color: var(--murekkep-soluk);
+}
+
+.gunun-metin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.gunun-metin .kart-baslik {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.gunun-vikipedi {
+  font-size: 0.9375rem;
+}
+
+.gunun-vikipedi p {
+  margin: 0 0 0.375rem;
+}
+
+/* Uzun Vikipedi özetleri 5 satırda kesilir; devamı bağlantıda */
+.vikipedi-metni {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.gunun-vikipedi.durum {
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.gunun-dinozoru .btn-grubu {
+  margin-top: 1.25rem;
+}
+
+/* 7b. Dönemler: şerit ve dönem kartları */
+.zaman-seridi {
+  position: relative;
+  display: flex;
+  margin: 1.5rem 0 2.75rem;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  font-family: var(--font-etiket);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Her parçanın genişliği, dönemin sürdüğü milyon yılla orantılı */
+.zaman-seridi span {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.625rem 0.5rem;
+  background: var(--donem-rengi);
+  color: var(--kagit);
+}
+
+.zaman-seridi span + span {
+  border-left: 2px solid var(--murekkep);
+}
+
+.zaman-seridi .donem-trias {
+  flex-grow: 51;
+}
+
+.zaman-seridi .donem-jura {
+  flex-grow: 56;
+}
+
+.zaman-seridi .donem-kretase {
+  flex-grow: 79;
+}
+
+/* Şeridin altındaki tarih işaretleri: değer HTML'deki data-baslangic özelliğinden gelir */
+.zaman-seridi span::after,
+.zaman-seridi::after {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  font-size: 0.75rem;
+  color: var(--murekkep-soluk);
+  text-transform: none;
+}
+
+.zaman-seridi span::after {
+  content: attr(data-baslangic);
+  left: -2px;
+}
+
+.zaman-seridi::after {
+  content: '66 myö';
+  right: 0;
+}
+
+/* Telefonda ve tablette alt alta, masaüstünde üç sütun */
+.donem-kartlari {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.donem-kart {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 2px dashed var(--murekkep);
+  border-top: 8px solid var(--donem-rengi);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+.donem-kart .etiket {
+  margin-bottom: 0.5rem;
+  color: var(--donem-rengi);
+}
+
+.donem-kart h3 {
+  font-size: 1.75rem;
+}
+
+.donem-kart .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* 7c. "Bunlar dinozor değil!" kartları ve köşelerindeki mühür */
+/* Telefonda tek, tablette iki, masaüstünde dört sütun; kuş kartı alt satırı boydan boya kaplar */
+.degil-kartlari {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.degil-kart {
+  position: relative;
+  padding: 3.25rem 1.25rem 1.25rem;
+  border: 2px dashed var(--murekkep-soluk);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+.degil-kart h3 {
+  margin-bottom: 0.25rem;
+}
+
+.degil-kart .etiket {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--murekkep-soluk);
+}
+
+.degil-kart p:last-child {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.degil-damga {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.125rem 0.5rem;
+  border: 3px double var(--kalem);
+  color: var(--kalem);
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+  transition: transform var(--gecis);
+}
+
+.degil-kart:hover .degil-damga {
+  transform: rotate(-3deg) scale(1.1);
+}
+
+/* Son kart ters köşe: kuşlar gerçekten dinozor */
+.degil-kart-ters {
+  grid-column: 1 / -1;
+  border: 2px solid var(--haki);
+}
+
+.degil-kart-ters p:last-child {
+  max-width: 48rem;
+}
+
+.degil-kart-ters .degil-damga {
+  border-color: var(--haki);
+  color: var(--haki);
+  transform: rotate(-4deg);
+}
+
+.degil-kart-ters h3 {
+  color: var(--haki);
+}
+
+
+/* ---------- 8. Dinozorlar sayfası ---------- */
+
+/* 8a. Filtre formu */
 .filtreler {
   display: grid;
   gap: 1rem;
@@ -599,7 +897,7 @@ main > section {
   color: var(--murekkep-soluk);
 }
 
-/* 7b. Yükleniyor, hata ve boş sonuç kutuları */
+/* 8b. Yükleniyor, hata ve boş sonuç kutuları */
 .durum:empty {
   display: none;
 }
@@ -639,7 +937,7 @@ main > section {
   animation: don 0.8s linear infinite;
 }
 
-/* 7c. Dinozor kartları: kart sayısı ekran genişliğine göre kendiliğinden ayarlanır */
+/* 8c. Dinozor kartları: kart sayısı ekran genişliğine göre kendiliğinden ayarlanır */
 .dino-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -647,8 +945,6 @@ main > section {
 }
 
 .dino-kart {
-  --donem-rengi: var(--kalem);
-
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -681,14 +977,6 @@ main > section {
 .kart-gorsel.sigdir,
 .detay-gorsel img {
   object-fit: contain;
-}
-
-.donem-trias {
-  --donem-rengi: var(--haki);
-}
-
-.donem-jura {
-  --donem-rengi: var(--murekkep-soluk);
 }
 
 .kart-ust {
@@ -831,7 +1119,7 @@ abbr[title] {
   color: var(--murekkep-soluk);
 }
 
-/* 7d. Detay penceresi (<dialog>) */
+/* 8d. Detay penceresi (<dialog>) */
 .detay-penceresi {
   width: min(640px, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
@@ -940,7 +1228,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 8. Alt bilgi ---------- */
+/* ---------- 9. Alt bilgi ---------- */
 
 .site-footer {
   border-top: var(--kenarlik);
@@ -957,7 +1245,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 9. Animasyonlar ve hareket tercihi ---------- */
+/* ---------- 10. Animasyonlar ve hareket tercihi ---------- */
 
 @keyframes menu-acil {
   from {
@@ -980,6 +1268,19 @@ body:has(.detay-penceresi[open]) {
   to {
     opacity: 1;
     transform: translateY(0) rotate(0);
+  }
+}
+
+/* Günün dinozoru kartı değişince hafifçe belirir */
+@keyframes kart-gel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -1008,7 +1309,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 10. Medya sorguları ---------- */
+/* ---------- 11. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
 @media (min-width: 640px) {
@@ -1040,6 +1341,10 @@ body:has(.detay-penceresi[open]) {
   }
 
   .detay-bilgiler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .degil-kartlari {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1089,6 +1394,34 @@ body:has(.detay-penceresi[open]) {
 
   .secenekler {
     flex-wrap: nowrap;
+  }
+
+  /* Günün dinozoru: fotoğraf solda, bilgiler sağda */
+  .gunun-kart {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .gunun-gorsel {
+    border-right: 2px dashed var(--murekkep);
+    border-bottom: 0;
+  }
+
+  .gunun-gorsel img {
+    flex: 1 1 0;
+    min-height: 340px;
+    aspect-ratio: auto;
+  }
+
+  .gunun-metin {
+    padding: 2rem;
+  }
+
+  .donem-kartlari {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .degil-kartlari {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .alan-arama,
