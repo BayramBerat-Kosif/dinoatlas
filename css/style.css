@@ -960,6 +960,7 @@ main > section {
 }
 
 .sonuc-sayisi {
+  min-height: 1.5em; /* yazı gelmeden önce de yer ayrılır, liste kaymaz */
   margin-bottom: 1rem;
   font-family: var(--font-etiket);
   font-size: 0.875rem;
@@ -985,6 +986,28 @@ main > section {
 
 .durum p {
   margin: 0;
+}
+
+/* Yer tutucu: ilk yüklemede "yükleniyor" kutusu yer kaplamadan içeriğin üstünde durur,
+   veri gelince sayfa aşağı yukarı kaymaz */
+.yer-tutucu {
+  position: relative;
+}
+
+.yer-tutucu > .durum-yukleniyor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.dino-grid.ilk-yukleme {
+  min-height: 150vh;
+}
+
+/* Zaman tünelinde 24 satır var; satırlar gelmeden önce de o kadar yer ayrılır */
+.tunel-satirlari:empty {
+  min-height: calc(24 * 1.75rem + 1rem);
 }
 
 .durum-hata {

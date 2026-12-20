@@ -158,7 +158,7 @@ function isaretOlustur(grup) {
     isaret.textContent = dinolar.length;
     isaret.style.left = ((grup.x - gorunum.x) / gorunum.g) * 100 + '%';
     isaret.style.top = ((grup.y - gorunum.y) / gorunum.y2) * 100 + '%';
-    isaret.setAttribute('aria-label', 'Batı Kuzey Amerika: ' + dinolar.length + ' dinozor. Yakınlaştırmak için tıkla.');
+    isaret.setAttribute('aria-label', dinolar.length + ' dinozor, Batı Kuzey Amerika. Yakınlaştırmak için tıkla.');
     if (vurguluDinoId && dinolar.some((d) => d.id === vurguluDinoId)) {
       isaret.classList.add('vurgu');
     }
@@ -181,7 +181,9 @@ function isaretOlustur(grup) {
   isaret.style.top = ((grup.y - gorunum.y) / gorunum.y2) * 100 + '%';
 
   const yerAdlari = [...new Set(grup.noktalar.map((n) => n.yer.yer))].join(', ');
-  isaret.setAttribute('aria-label', yerAdlari + ': ' + dinolar.map((d) => d.ad).join(', '));
+  // Ad, işaretin üstünde görünen sayıyla başlar (ör. "3 dinozor, Trossingen…")
+  const sayiYazisi = dinolar.length > 1 ? dinolar.length + ' dinozor, ' : '';
+  isaret.setAttribute('aria-label', sayiYazisi + yerAdlari + ': ' + dinolar.map((d) => d.ad).join(', '));
   isaret.setAttribute('aria-pressed', 'false');
   isaret.addEventListener('click', () => grubuSec(grup, isaret));
   return isaret;

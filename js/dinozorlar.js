@@ -83,11 +83,11 @@ function kartOlustur(dino) {
   const detayDugmesi = elemanOlustur('button', 'btn btn-kucuk', 'Detay');
   detayDugmesi.type = 'button';
   detayDugmesi.dataset.islem = 'detay';
-  detayDugmesi.setAttribute('aria-label', dino.ad + ' detayları');
+  detayDugmesi.setAttribute('aria-label', 'Detay: ' + dino.ad);
 
   const haritaBaglantisi = elemanOlustur('a', 'btn btn-ikincil btn-kucuk', 'Haritada göster');
   haritaBaglantisi.href = 'harita.html?dino=' + encodeURIComponent(dino.id);
-  haritaBaglantisi.setAttribute('aria-label', dino.ad + ' haritada göster');
+  haritaBaglantisi.setAttribute('aria-label', 'Haritada göster: ' + dino.ad);
 
   const favoriDugmesi = elemanOlustur('button', 'favori-dugmesi');
   favoriDugmesi.type = 'button';
@@ -145,6 +145,14 @@ function listeyiGuncelle() {
     .sort(siralamalar[siralamaSecimi.value]);
 
   dinoIzgarasi.replaceChildren(...sonuc.map(kartOlustur));
+  dinoIzgarasi.classList.remove('ilk-yukleme');
+
+  // İlk satırdaki fotoğraflar hemen yüklenir; gerisi kaydırdıkça (loading="lazy")
+  dinoIzgarasi.querySelectorAll('.kart-gorsel').forEach((resim, sira) => {
+    if (sira < 4) {
+      resim.loading = 'eager';
+    }
+  });
 
   if (sonuc.length === tumDinozorlar.length) {
     sonucSayisi.textContent = tumDinozorlar.length + ' dinozorun hepsi gösteriliyor.';
@@ -191,6 +199,7 @@ async function sayfayiBaslat() {
     favoriSayisiniGoster();
     listeyiGuncelle();
   } catch (hata) {
+    dinoIzgarasi.classList.remove('ilk-yukleme');
     durumGoster(durumKutusu, 'hata', yuklemeHatasiMetni(hata), sayfayiBaslat);
   }
 }

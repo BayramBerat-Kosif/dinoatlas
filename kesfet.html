@@ -59,15 +59,14 @@
         <h2 id="tunel-baslik">Zaman Tüneli</h2>
         <p class="bolum-giris">Her çubuk, bir dinozorun fosillerinin bulunduğu zaman aralığını gösteriyor. Soldan sağa doğru zaman ilerliyor: en solda 252, en sağda 66 milyon yıl öncesi var.</p>
 
-        <div id="tunel-durum" class="durum" aria-live="polite"></div>
-
         <!-- Üstteki şerit ana sayfadakiyle aynı: dönemlerin genişliği süreleriyle orantılı -->
-        <div class="tunel">
+        <div class="tunel yer-tutucu">
           <div class="zaman-seridi" role="img" aria-label="Trias 252–201, Jura 201–145, Kretase 145–66 milyon yıl önce">
             <span class="donem-trias" data-baslangic="252">Trias</span>
             <span class="donem-jura" data-baslangic="201">Jura</span>
             <span class="donem-kretase" data-baslangic="145">Kretase</span>
           </div>
+          <div id="tunel-durum" class="durum" aria-live="polite"></div>
           <!-- Satırlar js/kesfet.js ile data/dinozorlar.json'dan oluşturulur -->
           <ol class="tunel-satirlari" id="tunel-satirlari"></ol>
         </div>
