@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/veri.js" defer></script>
+  <script src="js/arayuz.js" defer></script>
+  <script src="js/kesfet.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -54,16 +57,79 @@
     <section class="zaman-tuneli" aria-labelledby="tunel-baslik">
       <div class="container">
         <h2 id="tunel-baslik">Zaman Tüneli</h2>
-        <!-- Parça 7: Trias, Jura ve Kretase boyunca dinozorlar -->
+        <p class="bolum-giris">Her çubuk, bir dinozorun fosillerinin bulunduğu zaman aralığını gösteriyor. Soldan sağa doğru zaman ilerliyor: en solda 252, en sağda 66 milyon yıl öncesi var.</p>
+
+        <div id="tunel-durum" class="durum" aria-live="polite"></div>
+
+        <!-- Üstteki şerit ana sayfadakiyle aynı: dönemlerin genişliği süreleriyle orantılı -->
+        <div class="tunel">
+          <div class="zaman-seridi" role="img" aria-label="Trias 252–201, Jura 201–145, Kretase 145–66 milyon yıl önce">
+            <span class="donem-trias" data-baslangic="252">Trias</span>
+            <span class="donem-jura" data-baslangic="201">Jura</span>
+            <span class="donem-kretase" data-baslangic="145">Kretase</span>
+          </div>
+          <!-- Satırlar js/kesfet.js ile data/dinozorlar.json'dan oluşturulur -->
+          <ol class="tunel-satirlari" id="tunel-satirlari"></ol>
+        </div>
+
+        <!-- İki dinozor seç, aynı zamanda yaşayıp yaşamadıklarını öğren -->
+        <form class="ayni-zaman" id="ayni-zaman-formu">
+          <h3>Aynı zamanda yaşadılar mı?</h3>
+          <div class="ayni-zaman-alanlari">
+            <div class="alan">
+              <label for="zaman-dino-1">Birinci dinozor</label>
+              <select id="zaman-dino-1" name="bir"></select>
+            </div>
+            <div class="alan">
+              <label for="zaman-dino-2">İkinci dinozor</label>
+              <select id="zaman-dino-2" name="iki"></select>
+            </div>
+          </div>
+          <p class="ayni-zaman-sonucu" id="ayni-zaman-sonucu" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
     <section class="boy-karsilastirici" aria-labelledby="boy-baslik">
       <div class="container">
         <h2 id="boy-baslik">Boy Karşılaştırıcı</h2>
-        <!-- Parça 7: seçilen dinozor ile insan, otobüs ve zürafa silüetleri -->
+        <p class="bolum-giris">Bir ya da iki dinozor seç; uzunluklarını bir şehir otobüsü, bir zürafa ve bir insanla aynı ölçekte gör.</p>
+
+        <form class="boy-secimi" id="boy-formu">
+          <div class="alan">
+            <label for="boy-dino-1">Dinozor</label>
+            <select id="boy-dino-1" name="bir"></select>
+          </div>
+          <div class="alan">
+            <label for="boy-dino-2">İkinci dinozor (isteğe bağlı)</label>
+            <select id="boy-dino-2" name="iki">
+              <option value="">Yok</option>
+            </select>
+          </div>
+        </form>
+
+        <p class="boy-sonucu" id="boy-sonucu" aria-live="polite"></p>
+
+        <!-- Cetvel: üstte metre işaretleri, altında her biri ölçekli birer çubuk -->
+        <div class="cetvel" id="cetvel">
+          <div class="cetvel-olcegi" id="cetvel-olcegi" aria-hidden="true"></div>
+          <ul class="cetvel-satirlari" id="cetvel-satirlari"></ul>
+        </div>
+
+        <p class="dipnot">Dinozorlarda ve otobüste uzunluk (burundan kuyruğa, önden arkaya), zürafada ve insanda boy (yerden başın tepesine) kullanıldı. Otobüs 12 metrelik standart bir şehir otobüsü, zürafa yetişkin bir erkek, insan 1,75 m boyunda bir yetişkin.</p>
       </div>
     </section>
+
+    <!-- Cetveldeki karşılaştırma nesnelerinin simgeleri; js/kesfet.js bunları kopyalayarak kullanır -->
+    <template id="ikon-otobus">
+      <svg viewBox="0 0 48 24" aria-hidden="true"><rect x="2" y="3" width="44" height="15" rx="3" fill="currentColor"/><rect x="6" y="6" width="7" height="5" fill="var(--kart)"/><rect x="16" y="6" width="7" height="5" fill="var(--kart)"/><rect x="26" y="6" width="7" height="5" fill="var(--kart)"/><rect x="36" y="6" width="6" height="9" fill="var(--kart)"/><circle cx="12" cy="19" r="3.5" fill="currentColor" stroke="var(--kart)" stroke-width="1.5"/><circle cx="37" cy="19" r="3.5" fill="currentColor" stroke="var(--kart)" stroke-width="1.5"/></svg>
+    </template>
+    <template id="ikon-zurafa">
+      <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M27 2h5l1 3-2 1-1 8h6l1 9h-2l-1-6h-2l-1 6h-2l-1-6h-5l-1 6h-2l-1-6-2 6h-2l2-9h7l2-8-2-1z" fill="currentColor"/></svg>
+    </template>
+    <template id="ikon-insan">
+      <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="24" cy="4" r="3" fill="currentColor"/><path d="M20 9h8l1 7h-2l-1 7h-2l-1-6-1 6h-2l-1-7h-2z" fill="currentColor"/></svg>
+    </template>
   </main>
 
   <footer class="site-footer">

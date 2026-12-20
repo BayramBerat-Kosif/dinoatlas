@@ -12,9 +12,10 @@
    7. Ana sayfa (günün dinozoru, dönemler, "dinozor değil" kutusu)
    8. Dinozorlar sayfası (filtreler, kartlar, detay penceresi)
    9. Fosil Haritası (harita, işaretler, seçilen yer, kıtalar)
-   10. Alt bilgi
-   11. Animasyonlar ve hareket tercihi
-   12. Medya sorguları (tablet ve masaüstü)
+   10. Keşfet sayfası (zaman tüneli, boy karşılaştırıcı)
+   11. Alt bilgi
+   12. Animasyonlar ve hareket tercihi
+   13. Medya sorguları (tablet ve masaüstü)
    ============================================================= */
 
 
@@ -792,7 +793,9 @@ main > section {
 }
 
 .filtreler input[type="search"],
-.filtreler select {
+.filtreler select,
+.ayni-zaman select,
+.boy-secimi select {
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
@@ -805,12 +808,16 @@ main > section {
 }
 
 .filtreler input[type="search"]:hover,
-.filtreler select:hover {
+.filtreler select:hover,
+.ayni-zaman select:hover,
+.boy-secimi select:hover {
   border-color: var(--kalem);
 }
 
 .filtreler input[type="search"]:focus,
-.filtreler select:focus {
+.filtreler select:focus,
+.ayni-zaman select:focus,
+.boy-secimi select:focus {
   border-color: var(--kalem);
   background: var(--kart);
 }
@@ -1651,7 +1658,248 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 10. Alt bilgi ---------- */
+/* ---------- 10. Keşfet sayfası ---------- */
+
+/* 10a. Zaman Tüneli: her satırda bir dinozor, çubuk yaşadığı zaman aralığı kadar uzun */
+.tunel {
+  margin-top: 1.5rem;
+}
+
+/* Arka plandaki renkli bantlar dönemleri gösterir: Trias %0–27,4, Jura %27,4–57,5, Kretase %57,5–100 */
+.tunel-satirlari {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--haki) 12%, var(--kart)) 0 27.42%,
+    color-mix(in srgb, var(--murekkep-soluk) 10%, var(--kart)) 27.42% 57.53%,
+    color-mix(in srgb, var(--kalem) 8%, var(--kart)) 57.53% 100%);
+  overflow: hidden;
+}
+
+.tunel-satiri {
+  position: relative;
+  height: 1.75rem;
+  transition: background-color var(--gecis);
+}
+
+.tunel-cubugu {
+  position: absolute;
+  top: 50%;
+  height: 10px;
+  min-width: 6px;
+  border-radius: 2px;
+  background: var(--donem-rengi);
+  transform: translateY(-50%);
+  transition: height var(--gecis), box-shadow var(--gecis);
+}
+
+.tunel-etiketi {
+  position: absolute;
+  top: 50%;
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--murekkep);
+  text-decoration: none;
+  transform: translateY(-50%);
+}
+
+.tunel-etiketi:hover,
+.tunel-etiketi:focus-visible {
+  color: var(--kalem);
+  text-decoration: underline;
+}
+
+/* Telefonda yer dar: zaman aralığı yazısı gizlenir, yalnızca ad kalır */
+.tunel-zamani {
+  display: none;
+  color: var(--murekkep-soluk);
+}
+
+/* "Aynı zamanda yaşadılar mı?" aracında seçilen iki dinozor */
+.tunel-satiri.secili {
+  background: color-mix(in srgb, var(--kalem) 14%, transparent);
+}
+
+.tunel-satiri.secili .tunel-cubugu {
+  height: 14px;
+  box-shadow: 0 0 0 2px var(--kart), 0 0 0 3.5px var(--kalem);
+}
+
+.tunel-satiri.secili .tunel-etiketi {
+  color: var(--kalem);
+}
+
+/* 10b. Aynı zamanda yaşadılar mı? */
+.ayni-zaman {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 2px dashed var(--murekkep);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+.ayni-zaman-alanlari {
+  display: grid;
+  gap: 1rem;
+}
+
+.ayni-zaman-sonucu {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--murekkep-soluk);
+  background: var(--kagit);
+  font-size: 1.0625rem;
+}
+
+.ayni-zaman-sonucu.evet {
+  border-left-color: var(--haki);
+}
+
+.ayni-zaman-sonucu.hayir {
+  border-left-color: var(--kalem);
+}
+
+/* 10c. Boy Karşılaştırıcı */
+.boy-secimi {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.boy-sonucu {
+  max-width: 50rem;
+  min-height: 3.2em;
+  font-size: 1.125rem;
+}
+
+/* Telefonda adlar çubukların üstünde; tablette ve masaüstünde solda sabit bir sütunda (bkz. medya sorguları) */
+.cetvel {
+  --etiket-genisligi: 0px;
+
+  padding: 1.25rem 1.75rem 1.25rem 1.25rem;
+  border: var(--kenarlik);
+  border-radius: var(--kose);
+  background: var(--kart);
+}
+
+/* Cetvelin metre işaretleri */
+.cetvel-olcegi {
+  position: relative;
+  height: 2rem;
+  margin-left: var(--etiket-genisligi);
+  border-bottom: 2px solid var(--murekkep);
+}
+
+.cetvel-olcegi span {
+  position: absolute;
+  bottom: 0.625rem;
+  font-family: var(--font-etiket);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  color: var(--murekkep-soluk);
+  transform: translateX(-50%);
+}
+
+/* Her işaretin altındaki kısa çentik */
+.cetvel-olcegi span::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 0.125rem);
+  left: 50%;
+  width: 1.5px;
+  height: 0.5rem;
+  background: var(--murekkep);
+}
+
+.cetvel-satirlari {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cetvel-satiri {
+  display: grid;
+  gap: 0.375rem 0;
+  align-items: center;
+}
+
+/* Dinozorlarla karşılaştırma nesneleri arasında kesik çizgi */
+.cetvel-satiri:not(.karsilastirma) + .karsilastirma {
+  padding-top: 0.875rem;
+  border-top: 1.5px dashed var(--murekkep-soluk);
+}
+
+.cetvel-etiketi {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.625rem;
+  padding-right: 0.75rem;
+}
+
+.cetvel-ikonu {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 48px;
+  height: 32px;
+  color: var(--murekkep-soluk);
+}
+
+.cetvel-ikonu svg {
+  width: 48px;
+  height: 24px;
+}
+
+.cetvel-resmi {
+  width: 48px;
+  height: 32px;
+  border: 1.5px solid var(--murekkep);
+  background: var(--yuzey);
+  object-fit: cover;
+}
+
+.cetvel-adi {
+  font-family: var(--font-baslik);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.cetvel-olcusu {
+  font-family: var(--font-etiket);
+  font-size: 0.75rem;
+  color: var(--murekkep-soluk);
+}
+
+.cetvel-izi {
+  height: 22px;
+  border-bottom: 1px dashed var(--murekkep-soluk);
+}
+
+/* Çubuğun genişliği JS ile verilir; değişince yumuşakça uzayıp kısalır */
+.cetvel-cubugu {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(-45deg,
+    var(--donem-rengi) 0 6px,
+    color-mix(in srgb, var(--donem-rengi) 70%, var(--kart)) 6px 12px);
+  transition: width 500ms ease;
+}
+
+.karsilastirma .cetvel-cubugu {
+  background: color-mix(in srgb, var(--murekkep-soluk) 45%, var(--kart));
+}
+
+
+/* ---------- 11. Alt bilgi ---------- */
 
 .site-footer {
   border-top: var(--kenarlik);
@@ -1668,7 +1916,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 11. Animasyonlar ve hareket tercihi ---------- */
+/* ---------- 12. Animasyonlar ve hareket tercihi ---------- */
 
 @keyframes menu-acil {
   from {
@@ -1745,7 +1993,7 @@ body:has(.detay-penceresi[open]) {
 }
 
 
-/* ---------- 12. Medya sorguları ---------- */
+/* ---------- 13. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
 @media (min-width: 640px) {
@@ -1791,6 +2039,24 @@ body:has(.detay-penceresi[open]) {
 
   .kaydir-ipucu {
     display: none;
+  }
+
+  /* Keşfet: seçim kutuları yan yana, cetvelde adlar solda */
+  .ayni-zaman-alanlari,
+  .boy-secimi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cetvel {
+    --etiket-genisligi: 14rem;
+  }
+
+  .cetvel-satiri {
+    grid-template-columns: var(--etiket-genisligi) minmax(0, 1fr);
+  }
+
+  .tunel-zamani {
+    display: inline;
   }
 
   /* Kıta adı solda, dinozorlar sağda */
