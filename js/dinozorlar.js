@@ -31,19 +31,8 @@ let tumDinozorlar = [];
 let acikDetayId = null; // Detay penceresinde şu an gösterilen dinozor
 
 
-// ---------- Yardımcılar ----------
-
-// Yeni bir HTML öğesi oluşturur; metin her zaman textContent ile yazılır
-function elemanOlustur(etiket, sinif, metin) {
-  const eleman = document.createElement(etiket);
-  if (sinif) {
-    eleman.className = sinif;
-  }
-  if (metin !== undefined) {
-    eleman.textContent = metin;
-  }
-  return eleman;
-}
+// ---------- 1. Kartlar ----------
+// (elemanOlustur, tanimEkle, gorselOlustur gibi ortak yardımcılar js/arayuz.js dosyasında)
 
 function kalpSimgesi() {
   const svgAdi = 'http://www.w3.org/2000/svg';
@@ -57,49 +46,10 @@ function kalpSimgesi() {
   return svg;
 }
 
-// "myö" kısaltması, üzerine gelince açılımı görünsün diye <abbr> içinde yazılır
-function zamanOgesi(zaman) {
-  const kutu = elemanOlustur('span', null, zamanAraligi(zaman) + ' ');
-  const kisaltma = elemanOlustur('abbr', null, 'myö');
-  kisaltma.title = 'milyon yıl önce';
-  kutu.append(kisaltma);
-  return kutu;
-}
-
-// Tanım listesine (<dl>) bir başlık-değer çifti ekler; değer metin ya da öğe olabilir
-function tanimEkle(liste, baslik, deger) {
-  const satir = elemanOlustur('div');
-  const tanim = elemanOlustur('dd');
-  tanim.append(deger);
-  satir.append(elemanOlustur('dt', null, baslik), tanim);
-  liste.append(satir);
-  return satir;
-}
-
-
-// ---------- 1. Kartlar ----------
-
 function favoriDugmesiniAyarla(dugme, dino) {
   const favoriMu = favoriMi(dino.id);
   dugme.setAttribute('aria-pressed', String(favoriMu));
   dugme.title = favoriMu ? 'Favorilerden çıkar' : 'Favorilere ekle';
-}
-
-// Fotoğraf öğesi: img/dinozorlar/ klasöründen, anlamlı alt metniyle
-function gorselOlustur(dino, sinif) {
-  const resim = elemanOlustur('img', sinif);
-  resim.src = dino.gorsel.dosya;
-  resim.alt = dino.gorsel.alt;
-  resim.width = dino.gorsel.genislik;
-  resim.height = dino.gorsel.yukseklik;
-  resim.loading = 'lazy'; // Ekranda görünmeyen kartların fotoğrafı sonra yüklenir
-
-  // Çok geniş ya da çok uzun fotoğraflar kesilmesin diye kutuya sığdırılır
-  const oran = dino.gorsel.genislik / dino.gorsel.yukseklik;
-  if (oran < 1.2 || oran > 2) {
-    resim.classList.add('sigdir');
-  }
-  return resim;
 }
 
 function kartOlustur(dino) {
@@ -108,7 +58,7 @@ function kartOlustur(dino) {
 
   const ust = elemanOlustur('div', 'kart-ust');
   ust.append(
-    elemanOlustur('span', 'ornek-no', 'Örnek No. ' + String(dino.ornekNo).padStart(2, '0')),
+    elemanOlustur('span', 'ornek-no', ornekNoYazisi(dino)),
     elemanOlustur('span', 'damga', dino.donem + ' · ' + dino.beslenme)
   );
 
@@ -120,10 +70,7 @@ function kartOlustur(dino) {
     ' · “' + dino.adinAnlami + '”'
   );
 
-  const olculer = elemanOlustur('dl', 'olculer');
-  tanimEkle(olculer, 'Uzunluk', boyYazisi(dino.boy));
-  tanimEkle(olculer, 'Ağırlık', agirlikYazisi(dino.agirlik));
-  tanimEkle(olculer, 'Yaşadığı', zamanOgesi(dino.yasadigiZaman));
+  const olculer = olculerOlustur(dino);
 
   const ozelBilgi = elemanOlustur('p', 'ozel-bilgi');
   ozelBilgi.append(elemanOlustur('strong', null, 'Bu türü özel yapan ne?'), dino.ozelBilgi);
@@ -203,29 +150,20 @@ function listeyiGuncelle() {
     const mesaj = sadeceFavoriler && favoriler.length === 0
       ? 'Henüz favori dinozorun yok. Kartlardaki kalp düğmesiyle ekleyebilirsin.'
       : 'Bu ölçütlere uyan dinozor bulunamadı. Aramayı değiştir ya da filtreleri temizle.';
-    durumGoster('bos', mesaj);
+    durumGoster(durumKutusu, 'bos', mesaj);
   } else {
-    durumKutusu.replaceChildren();
-    durumKutusu.className = 'durum';
+    durumuTemizle(durumKutusu);
   }
 }
 
-// Yükleniyor, hata ya da boş sonuç mesajı gösterir
-function durumGoster(tur, mesaj, tekrarDene) {
-  durumKutusu.className = 'durum durum-' + tur;
-  durumKutusu.replaceChildren(elemanOlustur('p', null, mesaj));
-
-  if (tekrarDene) {
-    const dugme = elemanOlustur('button', 'btn btn-kucuk', 'Tekrar dene');
-    dugme.type = 'button';
-    dugme.addEventListener('click', tekrarDene);
-    durumKutusu.append(dugme);
-  }
-}
-
-// Ana sayfadan "dinozorlar.html?donem=Jura" gibi bir bağlantıyla gelinirse filtre hazır seçilir
+// Ana sayfadan "dinozorlar.html?donem=Jura" ya da "?ara=Triceratops" gibi bir bağlantıyla
+// gelinirse filtre ya da arama hazır olarak uygulanır
 function adrestekiFiltreyiUygula() {
   const parametreler = new URLSearchParams(location.search);
+  const aranan = parametreler.get('ara');
+  if (aranan) {
+    aramaKutusu.value = aranan;
+  }
   const donem = parametreler.get('donem');
   const secenek = filtreFormu.querySelector('input[name="donem"][value="' + CSS.escape(donem || '') + '"]');
   if (secenek) {
@@ -237,7 +175,7 @@ function adrestekiFiltreyiUygula() {
 }
 
 async function sayfayiBaslat() {
-  durumGoster('yukleniyor', 'Saha defteri açılıyor, dinozorlar yükleniyor…');
+  durumGoster(durumKutusu, 'yukleniyor', 'Saha defteri açılıyor, dinozorlar yükleniyor…');
   sonucSayisi.textContent = '';
 
   try {
@@ -247,7 +185,7 @@ async function sayfayiBaslat() {
     favoriSayisiniGoster();
     listeyiGuncelle();
   } catch (hata) {
-    durumGoster('hata', yuklemeHatasiMetni(hata), sayfayiBaslat);
+    durumGoster(durumKutusu, 'hata', yuklemeHatasiMetni(hata), sayfayiBaslat);
   }
 }
 
@@ -296,7 +234,7 @@ dinoIzgarasi.addEventListener('click', (olay) => {
 // ---------- 4. Detay penceresi ----------
 
 function detayBilgileriniDoldur(dino) {
-  detayEtiket.textContent = 'Örnek No. ' + String(dino.ornekNo).padStart(2, '0') + ' · ' + dino.donem + ' · ' + dino.beslenme;
+  detayEtiket.textContent = ornekNoYazisi(dino) + ' · ' + dino.donem + ' · ' + dino.beslenme;
   detayBaslik.textContent = dino.ad;
   detayBilimsel.replaceChildren(elemanOlustur('i', null, dino.bilimselAd), ' · “' + dino.adinAnlami + '”');
 
