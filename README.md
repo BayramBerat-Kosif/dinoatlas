@@ -19,7 +19,7 @@ Site yalnızca HTML, CSS ve JavaScript ile yazıldı. Hiçbir çerçeve ya da k�
 | Sayfa | Dosya | Açıklama |
 |---|---|---|
 | Ana Sayfa | `index.html` | Her gün değişen "Günün dinozoru" (fotoğraf ve Vikipedi özetiyle), üç dönemin süreleriyle orantılı zaman şeridi, "Bunlar dinozor değil!" bölümü (pterosaurlar, Mosasaurus, plesiosaurlar, Dimetrodon) ve "Ama kuşlar dinozor" kartı. |
-| Dinozorlar | `dinozorlar.html` | 24 dinozor kartı. Ada, ülkeye ya da bilgiye göre arama; dönem ve beslenme filtresi; 5 sıralama; favoriler. "Detay" penceresi Vikipedi'den canlı özet çeker. Parasaurolophus kartında dinozorun olası sesi dinlenebilir. |
+| Dinozorlar | `dinozorlar.html` | 24 dinozor kartı. Ada, bilimsel ada, ülkeye, kıtaya ya da fosil yerine göre arama (büyük-küçük harf ve i/ı farkı önemsenmez); dönem ve beslenme filtresi; 5 sıralama; favoriler. "Detay" penceresi Vikipedi'den canlı özet çeker. Parasaurolophus kartında dinozorun olası sesi dinlenebilir. |
 | Fosil Haritası | `harita.html` | SVG ile çizilmiş dünya haritasında fosil bulunan yerler. Dönem filtresi, Batı Kuzey Amerika'ya yakınlaşma, işarete tıklayınca o yerin dinozorları, kıtalara göre liste ve "O zaman kıtalar başka yerdeydi" bilgi kutusu. |
 | Keşfet | `kesfet.html` | Zaman Tüneli (24 dinozor milyon yıl ekseninde), "Aynı zamanda yaşadılar mı?" aracı (ör. Stegosaurus ile T. rex arasında 77 milyon yıl var) ve Boy Karşılaştırıcı (dinozor uzunluğu otobüs, zürafa ve insanla aynı ölçekte). |
 | İletişim | `iletisim.html` | JavaScript ile doğrulanan form, alanların altında hata mesajları, otomatik taslak kaydı, gönderilen mesajlar listesi ve sık sorulan sorular. |
@@ -60,9 +60,9 @@ Satır numaraları teslim edilen sürüme göredir. Bağlantılar GitHub'da ilgi
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | Tüm kod `js/` klasöründe; projede hiç `onclick` yok |
-| `addEventListener` ile en az 3 olay | `click` [js/main.js, 34](js/main.js#L34) · `keydown` [62](js/main.js#L62) · `input` [js/dinozorlar.js, 208](js/dinozorlar.js#L208) · `change` [211](js/dinozorlar.js#L211) · `submit` [214](js/dinozorlar.js#L214) · `reset` [219](js/dinozorlar.js#L219) |
+| `addEventListener` ile en az 3 olay | `click` [js/main.js, 34](js/main.js#L34) · `keydown` [62](js/main.js#L62) · `input` [js/dinozorlar.js, 207](js/dinozorlar.js#L207) · `change` [210](js/dinozorlar.js#L210) · `submit` [213](js/dinozorlar.js#L213) · `reset` [218](js/dinozorlar.js#L218) |
 | JSON'dan `createElement` ile öğe oluşturma | Yardımcı işlev [js/arayuz.js, 5](js/arayuz.js#L5), kart oluşturma [js/dinozorlar.js, 56](js/dinozorlar.js#L56), SVG harita [js/harita.js, 51](js/harita.js#L51) |
-| Arama ve filtreleme | [js/dinozorlar.js, 133](js/dinozorlar.js#L133) (`listeyiGuncelle`) |
+| Arama ve filtreleme | [js/dinozorlar.js, 132](js/dinozorlar.js#L132) (`listeyiGuncelle`) |
 | `classList` ile görünüm değiştirme | Karanlık mod [js/main.js, 23](js/main.js#L23), menü [41](js/main.js#L41) |
 
 ### JavaScript: veri
@@ -70,22 +70,22 @@ Satır numaraları teslim edilen sürüme göredir. Bağlantılar GitHub'da ilgi
 | Gereksinim | Nerede |
 |---|---|
 | `fetch` ve `async/await` | Dinozor verisi [js/veri.js, 13](js/veri.js#L13), harita verisi [js/harita.js, 59](js/harita.js#L59), Vikipedi API'si [js/veri.js, 118](js/veri.js#L118) |
-| Yükleniyor ve hata durumları | Ortak işlev [js/arayuz.js, 77](js/arayuz.js#L77), kullanımı [js/dinozorlar.js, 192 ve 203](js/dinozorlar.js#L192). Hata kutusunda "Tekrar dene" düğmesi var |
-| `localStorage` | Tema [js/main.js, 26](js/main.js#L26), favoriler [js/veri.js, 57](js/veri.js#L57), form taslağı [js/iletisim.js, 171](js/iletisim.js#L171), son karşılaştırma [js/kesfet.js, 270](js/kesfet.js#L270) |
+| Yükleniyor ve hata durumları | Ortak işlev [js/arayuz.js, 77](js/arayuz.js#L77), kullanımı [js/dinozorlar.js, 191 ve 202](js/dinozorlar.js#L191). Hata kutusunda "Tekrar dene" düğmesi var |
+| `localStorage` | Tema [js/main.js, 26](js/main.js#L26), favoriler [js/veri.js, 57](js/veri.js#L57), form taslağı [js/iletisim.js, 169](js/iletisim.js#L169), son karşılaştırma [js/kesfet.js, 270](js/kesfet.js#L270) · yazma hatalarına karşı ortak yardımcı [js/veri.js, 183](js/veri.js#L183) |
 
 ### JavaScript: form
 
 | Gereksinim | Nerede |
 |---|---|
-| Gönderimde JS ile doğrulama (`preventDefault`) | [js/iletisim.js, 246](js/iletisim.js#L246), kurallar [113](js/iletisim.js#L113) |
-| Hata mesajı ilgili alanın yanında | Her alanın altındaki kutu [iletisim.html, 80](iletisim.html#L80), mesaj [js/iletisim.js, 118](js/iletisim.js#L118) |
-| Başarılı gönderimde geri bildirim | [js/iletisim.js, 265](js/iletisim.js#L265) |
+| Gönderimde JS ile doğrulama (`preventDefault`) | [js/iletisim.js, 243](js/iletisim.js#L243), kurallar [48](js/iletisim.js#L48) |
+| Hata mesajı ilgili alanın yanında | Her alanın altındaki kutu [iletisim.html, 80](iletisim.html#L80), mesaj [js/iletisim.js, 119](js/iletisim.js#L119) |
+| Başarılı gönderimde geri bildirim | [js/iletisim.js, 262](js/iletisim.js#L262) |
 
 ### Güvenli kodlama ve kod yönetimi
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi `textContent` ile yazılıyor | Projede hiç `innerHTML` yok. Gönderilen mesajlar [js/iletisim.js, 231](js/iletisim.js#L231). Mesaj kutusuna `<img src=x onerror=alert(1)>` yazıldığında kod çalışmıyor, düz yazı olarak görünüyor |
+| Kullanıcı girdisi `textContent` ile yazılıyor | Projede hiç `innerHTML` yok. Gönderilen mesajlar [js/iletisim.js, 228](js/iletisim.js#L228). Mesaj kutusuna `<img src=x onerror=alert(1)>` yazıldığında kod çalışmıyor, düz yazı olarak görünüyor |
 | API anahtarı yok | Vikipedi API'si anahtar istemiyor |
 | GitHub deposu ve anlamlı commit'ler | https://github.com/BayramBerat-Kosif/dinoatlas/commits/main |
 | Düzenli klasör yapısı | `css/`, `js/`, `img/`, `data/` (aşağıda) |
@@ -93,10 +93,10 @@ Satır numaraları teslim edilen sürüme göredir. Bağlantılar GitHub'da ilgi
 ## Gereksinimlerin dışında eklenenler
 
 - **Fosil Haritası:** Harita kütüphanesi kullanılmadan, Natural Earth verisinden SVG olarak çizildi. Yakınlaşma `requestAnimationFrame` ile canlandırılıyor ([js/harita.js, 298](js/harita.js#L298)).
-- **Parasaurolophus'un sesi:** Web Audio API ile kodla üretiliyor ([js/ses.js, 18](js/ses.js#L18)). Ses dosyası kullanılmadı.
+- **Parasaurolophus'un sesi:** Web Audio API ile kodla üretiliyor ([js/ses.js, 17](js/ses.js#L17)). Ses dosyası kullanılmadı.
 - **Günün dinozoru:** Tarihten hesaplanıyor, her gün değişiyor ([js/anasayfa.js, 26](js/anasayfa.js#L26)).
 - **Bağlantıyla filtre:** `dinozorlar.html?donem=Jura`, `?ara=Triceratops` ya da `harita.html?dino=tyrannosaurus` gibi adresler sayfayı hazır filtreyle açıyor.
-- **Detay penceresi:** HTML `<dialog>` öğesiyle yapıldı ([js/dinozorlar.js, 311](js/dinozorlar.js#L311)); Escape tuşuyla kapanıyor.
+- **Detay penceresi:** HTML `<dialog>` öğesiyle yapıldı ([js/dinozorlar.js, 310](js/dinozorlar.js#L310)); Escape tuşuyla kapanıyor.
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, klavyeyle tam kullanım, ekran okuyucu etiketleri, hareketi azaltma tercihine uyum (`prefers-reduced-motion`).
 - **Türkçe dil bilgisi:** "Velociraptor'dan", "Tyrannosaurus rex'ten" gibi ekler ünlü uyumuna göre seçiliyor ([js/kesfet.js](js/kesfet.js)).
 
@@ -215,7 +215,7 @@ Dinozor fotoğrafları Wikimedia Commons'tan alındı, küçültülüp WebP biç
 
 Ödev kuralları gereği, bu projede hangi araçlardan nerede ve nasıl yararlandığımı aşağıda belirtiyorum.
 
-**Kod:** Siteyi geliştirirken yapay zekâ destekli kodlama aracı Claude Code'dan yararlandım. Konuyu, sayfaları ve özellikleri ben belirledim: fosil haritası, "Bu türü özel yapan ne?" bilgisi, dinozor sesi. Kodu bu yönlendirmelerle Claude Code'a parça parça yazdırdım. Her parçayı tarayıcıda deneyip onayladıktan sonra commit'ledim. Hatalı ya da beğenmediğim yerleri düzelttirdim. Örneğin Velociraptor kartında "hindi büyüklüğünde" ifadesiyle 2 metrelik boy çelişiyordu; bunu fark edince "Boy" etiketini "Uzunluk" olarak değiştirttim.
+**Kod:** Siteyi geliştirirken yapay zekâ destekli kodlama aracı Claude Code'dan yararlandım. Konuyu, sayfaları ve özellikleri ben belirledim: fosil haritası, "Bu türü özel yapan ne?" bilgisi, dinozor sesi. Kodu bu yönlendirmelerle Claude Code'a parça parça yazdırdım. Her parçayı tarayıcıda deneyip onayladım; o parçanın değişikliklerini parça bitince commit'ledim. Hatalı ya da beğenmediğim yerleri düzelttirdim. Örneğin Velociraptor kartında "hindi büyüklüğünde" ifadesiyle 2 metrelik boy çelişiyordu; bunu fark edince "Boy" etiketini "Uzunluk" olarak değiştirttim.
 
 **Tasarım:** Sitenin nasıl görüneceğini ben belirledim, Claude Code bunu CSS olarak yazdı. Kazı alanında tutulan bir saha defteri görünümü istedim: kareli kâğıt zemin, mürekkep ve kırmızı kalem renkleri, kesik çizgili kenarlar ve her dinozora verilen "örnek numarası". Renk kararlarını da ben verdim; örneğin Kretase'nin kırmızı kalmasını ben istedim. Hazır bir şablon kullanılmadı.
 
