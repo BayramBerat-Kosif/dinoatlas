@@ -13,8 +13,7 @@
 
 const SES_SURESI = 2.8; // saniye
 
-// Ses grafiğini verilen ses bağlamına kurar. Hem canlı çalma (AudioContext) hem de
-// test için çevrimdışı kayıt (OfflineAudioContext) aynı işlevi kullanır.
+// Ses grafiğini verilen ses bağlamına (AudioContext) kurar ve baslangic anında çalmaya başlatır.
 function parasaurolophusSesiniKur(baglam, baslangic) {
   const t = baslangic;
   const bitis = t + SES_SURESI;

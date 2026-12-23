@@ -39,7 +39,7 @@ const KONU_ADLARI = {
 // Atlastaki dinozor adları (öneri kontrolü için). Veri yüklenemezse liste boş kalır, form yine çalışır.
 let atlastakiAdlar = [];
 
-const kucukHarf = (metin) => metin.trim().toLocaleLowerCase('tr');
+const kucukHarf = (metin) => aramaIcinDuzenle(metin.trim());
 
 
 // ---------- 1. Doğrulama kuralları ----------
@@ -51,7 +51,8 @@ const kurallar = {
     if (ad === '') {
       return 'Adını yazmalısın.';
     }
-    if (ad.length < 2) {
+    // Yalnızca harfler sayılır; böylece '..' ya da '--' gibi bir ad geçmez
+    if ((ad.match(/\p{L}/gu) || []).length < 2) {
       return 'Ad en az 2 harf olmalı.';
     }
     // \p{L}: herhangi bir dildeki harf (ç, ğ, ı, ö, ş, ü dahil)
@@ -165,11 +166,7 @@ function taslagiKaydet() {
     }
   }
   const bosMu = Object.values(taslak).every((deger) => deger.trim() === '');
-  if (bosMu) {
-    localStorage.removeItem(TASLAK_ANAHTARI);
-  } else {
-    localStorage.setItem(TASLAK_ANAHTARI, JSON.stringify(taslak));
-  }
+  guvenliKaydet(TASLAK_ANAHTARI, bosMu ? null : JSON.stringify(taslak));
 }
 
 // Yazarken her tuşta değil, yazma durduktan 400 ms sonra kaydeder
@@ -199,7 +196,7 @@ function taslagiYukle() {
 
 function taslagiSil() {
   clearTimeout(kayitZamanlayicisi);
-  localStorage.removeItem(TASLAK_ANAHTARI);
+  guvenliKaydet(TASLAK_ANAHTARI, null);
   taslakNotu.hidden = true;
 }
 
@@ -236,7 +233,7 @@ function gonderilenleriGoster() {
 
 function mesajiSakla(kayit) {
   const mesajlar = [kayit, ...mesajlariOku()].slice(0, EN_FAZLA_MESAJ);
-  localStorage.setItem(MESAJLAR_ANAHTARI, JSON.stringify(mesajlar));
+  guvenliKaydet(MESAJLAR_ANAHTARI, JSON.stringify(mesajlar));
 }
 
 
@@ -326,7 +323,7 @@ yeniMesajDugme.addEventListener('click', () => {
 });
 
 gonderilenleriSil.addEventListener('click', () => {
-  localStorage.removeItem(MESAJLAR_ANAHTARI);
+  guvenliKaydet(MESAJLAR_ANAHTARI, null);
   gonderilenleriGoster();
 });
 

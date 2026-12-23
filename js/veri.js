@@ -168,3 +168,26 @@ function vikipediOzetiGetir(baslik, dil = 'tr') {
   }
   return vikipediOnbellegi.get(baslik);
 }
+
+// ---------- Ortak yardımcılar ----------
+
+// Aramada büyük-küçük harf ve i/ı farkı önemsenmesin diye metni tek biçime getirir.
+// Türkçe kurala göre "I" küçülünce "ı" olur (Iguanodon -> ıguanodon); kullanıcı "iguanodon"
+// yazınca da bulunsun diye bütün "ı" harfleri "i" yapılır.
+function aramaIcinDuzenle(metin) {
+  return metin.toLocaleLowerCase('tr').replace(/ı/g, 'i');
+}
+
+// localStorage'a güvenli yazma: tarayıcı kaydı engellemişse ya da yer dolmuşsa
+// site hata vermeden çalışmaya devam eder. deger null ise kayıt silinir.
+function guvenliKaydet(anahtar, deger) {
+  try {
+    if (deger === null) {
+      localStorage.removeItem(anahtar);
+    } else {
+      localStorage.setItem(anahtar, deger);
+    }
+  } catch {
+    // Kayıt yapılamadı; bilgi yalnızca bu ziyaret boyunca kalır
+  }
+}

@@ -121,9 +121,8 @@ const siralamalar = {
 // Aramada bakılacak bütün metinler tek bir küçük harfli metinde birleştirilir
 function aramaMetni(dino) {
   const yerler = dino.fosilYerleri.flatMap((yer) => [yer.yer, yer.ulke, yer.kita]);
-  return [dino.ad, dino.bilimselAd, dino.adinAnlami, dino.donem, dino.beslenme, ...yerler]
-    .join(' ')
-    .toLocaleLowerCase('tr');
+  const metin = [dino.ad, dino.bilimselAd, dino.adinAnlami, dino.donem, dino.beslenme, ...yerler].join(' ');
+  return aramaIcinDuzenle(metin);
 }
 
 function favoriSayisiniGoster() {
@@ -131,7 +130,7 @@ function favoriSayisiniGoster() {
 }
 
 function listeyiGuncelle() {
-  const aranan = aramaKutusu.value.trim().toLocaleLowerCase('tr');
+  const aranan = aramaIcinDuzenle(aramaKutusu.value.trim());
   const donem = filtreFormu.elements.donem.value;
   const beslenme = beslenmeSecimi.value;
   const sadeceFavoriler = favoriKutusu.checked;

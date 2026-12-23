@@ -267,7 +267,7 @@ function boyKarsilastir() {
   boySonucu.textContent = metin;
 
   // Son seçim saklanır; sayfa yeniden açılınca aynı dinozorlar gelir
-  localStorage.setItem(SECIM_ANAHTARI, JSON.stringify({ bir: bir.id, iki: iki ? iki.id : '' }));
+  guvenliKaydet(SECIM_ANAHTARI, JSON.stringify({ bir: bir.id, iki: iki ? iki.id : '' }));
 }
 
 function kayitliSecimiOku() {
